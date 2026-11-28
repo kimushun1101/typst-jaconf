@@ -50,7 +50,7 @@ kimura2020facility:
         - type: Proceedings
           title: ロボティクス・メカトロニクス講演会講演概要集
 
-# 英文書籍
+# 英文書籍 (page-range は参照したページの範囲。総ページ数を示すなら page-range: 400 のように総数だけを書く)
 khalil2002control:
     type: Book
     title: Control of nonlinear systems, Global Edition

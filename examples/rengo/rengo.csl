@@ -172,12 +172,12 @@
     </date>
   </macro>
   <!-- End of Macros -->
-  <citation collapse="citation-number">
+  <citation>
     <sort>
       <key variable="citation-number"/>
     </sort>
-    <layout prefix="" suffix="" delimiter=", ">
-      <text variable="citation-number" prefix="[" suffix="]" />
+    <layout prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
     </layout>
   </citation>
   <bibliography entry-spacing="0" second-field-align="flush">
