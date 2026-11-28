@@ -18,7 +18,7 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: CJK Typst compile steps
         uses: ./.github/actions/typst-steps
@@ -27,7 +27,7 @@ jobs:
           output_file: ${{ env.OUTPUT_PDF }}
 
       - name: Create GitHub Release (draft)
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           files: ${{ env.OUTPUT_PDF }}
           draft: true

@@ -4,6 +4,11 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 env:
   TYPST_INPUT: tests/test-compile-doc.typ
@@ -17,24 +22,25 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}${{ env.OUTPUT_PDF }}
 
     permissions:
+      contents: read
       pages: write
       id-token: write
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: CJK Typst compile steps
         uses: ./.github/actions/typst-steps
         with:
           input_file: ${{ env.TYPST_INPUT }}
-          output_file: ${{ env.OUTPUT_PDF }}
+          output_file: _site/${{ env.OUTPUT_PDF }}
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
-          path: .
+          path: _site
 
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
