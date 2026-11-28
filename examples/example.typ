@@ -58,9 +58,8 @@ GitHub に慣れていればテンプレートリポジトリを使用して、�
 == Visual Studio Code による執筆
 エディターソフトのこだわりが無い方にはVisual Studio Code (VS Code)の使用をオススメします。
 VS Code の拡張機能であるTinymist Typstをインストールすれば、そのPreview機能によって、編集中においても現在の出力結果を常に確認できます。
-インストールされていない状態でこのディレクトリをVS Code で開くと、拡張機能のRecommendationsにTinymist Typstが表示されるのでインストールしてください。
+このリポジトリをクローンしてVS Code で開いた場合、Tinymist Typstがインストールされていなければ拡張機能のRecommendationsに表示されるのでインストールしてください。
 表示されない場合には、VS Codeの拡張機能検索からインストールしてください。
-また、`.vscode/settings.json` にて保存と同時にPDFファイルが作成される設定にしております。
 
 == Typst app へのアップロード
 Typst appはブラウザ上で動作するため、OSに依存しません。
@@ -115,14 +114,14 @@ typst watch main.typ
 というコマンドもあります。
 
 = 原稿の体裁 <sec:format>
-このテンプレートのソースコードはcharge-ieeeとabiding-ifacconfなどのテンプレートを参考にして作成しました。
+このテンプレートのソースコードはcharged-ieeeとabiding-ifacconfなどのテンプレートを参考にして作成しました。
 テンプレートの検索はTypst Universe https://typst.app/universe ででき、そこで掲載されているテンプレートのソースコードは https://github.com/typst/packages/tree/main/packages/preview で見ることができます。
-ここで実行しているテンプレートファイルは "libs/学会名/" に格納しています。
+ここで実行しているテンプレートファイルは "examples/学会名/" に格納しています。
 体裁は2023年に公開されていた各学会のフォーマットに近づけました。
 #context{
   show "，": "、"
   show "．": "。"
-  [句読点は全角の "，" と "．" を使用します．main.typ に記載した"、"や"。"は自動で変換されます．]
+  [句読点は全角の "，" と "．" を使用します．example.typ に記載した"、"や"。"は自動で変換されます．]
 }
 
 == レイアウトとフォント
@@ -189,29 +188,35 @@ typst watch main.typ
 = 編集の仕方 <sec:edit>
 
 == 論文情報の編集 <sec:paper-info>
-main.typ の文頭にある以下のコードを解説します。
+example.typ の文頭にある以下のコードを解説します。
 ```typ
 // Select the Template
-#import "libs/mscs/lib.typ": mscs as temp, definition, lemma, theorem, corollary, proof, appendix
-// #import "libs/rengo/lib.typ": rengo as temp, definition, lemma, theorem, corollary, proof, appendix
-// #import "libs/rsj-conf/lib.typ": rsj-conf as temp, definition, lemma, theorem, corollary, proof, appendix
+#import "mscs/lib.typ": mscs as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
+// #import "rengo/lib.typ": rengo as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
+// #import "rsj-conf/lib.typ": rsj-conf as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
+// #import "sci/lib.typ": sci as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
+// #import "sice-si/lib.typ": sice-si as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
 
+// デフォルト値でよい引数は省略可能
 #show: temp.with(
+  // 基本 Basic
   title: [Typst を使った国内学会論文の書き方 \ - 国内学会予稿集に似せたフォーマットの作成 - ],
   title-en: [How to Write a Conference Paper in Japanese],
   authors: [◯ 著者姓1 著者名1、著者姓2 著者名2(○○○大学)、著者姓3 著者名3 (□□□株式会社)],
   authors-en: [\*A. First, B. Second (○○○ Univ.), and C. Third (□□□ Corp.)],
   abstract: [#lorem(80)],
   keywords: ([Typst], [conference paper writing], [manuscript format]),
-  font-heading: "Noto Sans CJK JP",
-  font-main: "Noto Serif CJK JP",
+  // フォント名 Font family
+  font-gothic: "Noto Sans CJK JP",
+  font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern"
+)
 ```
 ここの2行目はこの原稿の体裁を設定するためのソースコードをimportしています。
-これは"libs"ディレクトリ以下にあるファイルを指定しており、`mscs`関数を`temp`関数として読み出し、他の関数はそのまま読み出しています。
-3行目と4行目は他のテンプレートを用意しており、2行目と交換してコメントアウトを切り替えることで、そのテンプレートを適用できます。
-6行目では、2行目で読み込んだ関数を使用して、原稿体裁を作成しています。
-7行目では日本語タイトル、8行目では英語タイトル、9行目には著者一覧、10行目には英語の著者一覧を、11行目にはアブストラクト、12行目にはキーワード、13から15行目には使用するフォントファミリーを記載します。
+これはexample.typ と同じディレクトリにある"mscs"ディレクトリの"lib.typ"ファイルを指定しており、`mscs`関数を`temp`関数として読み出し、他の関数はそのまま読み出しています。
+3から6行目は他のテンプレートを用意しており、2行目と交換してコメントアウトを切り替えることで、そのテンプレートを適用できます。
+9行目では、2行目で読み込んだ関数を使用して、原稿体裁を作成しています。
+11行目では日本語タイトル、12行目では英語タイトル、13行目には著者一覧、14行目には英語の著者一覧を、15行目にはアブストラクト、16行目にはキーワード、18から20行目には使用するフォントファミリーを記載します。
 タイトルなどで途中改行をしたい場合には、`\`で改行してください。
 アブストラクトに入力されている`lorem` 関数は英文のダミーテキストを作成してくれる関数です。
 `keywords` は`()` のリスト形式で指定されていることに注意してください。
@@ -336,19 +341,20 @@ table の columns の数に応じて、文字列の配列が自動的に整列�
   ここで、`definition`, `lemma`, `theorem`, `corollary`, `proof`は `lib.typ` で定義している関数であり、`#import`しなければ使用できません。
 ]
 ```typ
-#import "libs/mscs/lib.typ": mscs as temp, definition, lemma, theorem, corollary, proof, appendix
+#import "mscs/lib.typ": mscs as temp, definition, lemma, theorem, corollary, proof, appendix, conference-name
 ```
-さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/5862f4fd21b4f00488a56657e198864625d117b8/jaconf-eng/lib.typ#L9")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
-#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/5862f4fd21b4f00488a56657e198864625d117b8/jaconf-eng/lib.typ#L9-L35")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
+さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L3")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
+#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L7-L12")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 
 ```typ
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
 // Theorem environments
 #let thmja = thmplain.with(base: {}, separator: [#h(0.5em)], titlefmt: strong, inset: (top: 0em, left: 0em))
-#let definition = thmja("definition", context{text(font: state-font-heading.get())[定義]})
-#let lemma = thmja("lemma", context{text(font: state-font-heading.get())[補題]})
-#let theorem = thmja("theorem", context{text(font: state-font-heading.get())[定理]})
-#let corollary = thmja("corollary", context{text(font: state-font-heading.get())[系]})
-#let proof = thmproof("proof", context{text(font: state-font-heading.get())[証明]}, separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
+#let definition = thmja("definition", text(font: "Noto Sans CJK JP")[定義])
+#let lemma = thmja("lemma", text(font: "Noto Sans CJK JP")[補題])
+#let theorem = thmja("theorem", text(font: "Noto Sans CJK JP")[定理])
+#let corollary = thmja("corollary", text(font: "Noto Sans CJK JP")[系])
+#let proof = thmproof("proof", text(font: "Noto Sans CJK JP")[証明], separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
 // Enable packages.
 #show: thmrules.with(qed-symbol: $square$)
 ```
@@ -358,7 +364,7 @@ table の columns の数に応じて、文字列の配列が自動的に整列�
 Hayagriva という YAML 形式のフォーマットに従っています。
 編集するだけであれば特に解説する必要はないと思います。
 詳細が気になる方は https://github.com/typst/hayagriva をご参照ください。
-参考文献の体裁は `libs/学会名/` にあるCSLファイルで制御しています。
+参考文献の体裁は `examples/学会名/` にあるCSLファイルで制御しています。
 これはCitation Style LanguageというXML形式で記述されております。
 CSLファイルは著者が編集する必要はありませんが、詳細が気になる方は https://citationstyles.org/ をご参照ください。
 日本語論文として重要な点は、CSL ファイルでは Hayagriva で記述された `language` の属性を見て、著者表示を"カンマ区切りのみ"にするか"カンマ区切り+最終著者の前にand" にするかを決定している点です。
@@ -380,7 +386,7 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 このテンプレートは日本語論文のために作成しておりますため、日本語での投稿で構いません。もちろん英語での投稿でも問題ありません。
 誤字脱字や文法、表現など細かい修正でも大変ありがたいです。
 筆者は、Typstが普及するためには学会のフォーマットで配布されることが不可欠だと感じています。
-異なる学会のフォーマットも随時`libs`ディレクトリに追加していこうと思っております。
+異なる学会のフォーマットも随時`examples`ディレクトリに追加していこうと思っております。
 これらのファイルがTypst が普及の一助となれば幸いです。
 
 = 謝辞

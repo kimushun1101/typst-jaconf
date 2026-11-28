@@ -30,7 +30,7 @@
   abstract-language: "en",  // "ja" or "en"
   keywords-margin: (top: 1.5em, bottom: 1.5em, left: 0.7cm, right: 0.7cm),
   keywords-language: "en",  // "ja" or "en"
-  bibliography-style: "sice.csl",  // "sice.csl", "rsj.csl", "ieee", etc.
+  bibliography-style: "sice.csl",  // "sice.csl", "rsj.csl", "ieee", etc. 独自の CSL は bytes(read("my.csl")) で渡す
   // 見出し Headings
   heading-abstract: [*Abstract--*],
   heading-keywords: [*Keywords*: ],
@@ -132,16 +132,17 @@ $ u = K_P e + K_I integral_0^t e d t $ <eq:PI-controller>
 ```typ
 #import "@preview/jaconf:0.7.1": jaconf, definition, lemma, theorem, corollary, proof, appendix
 ```
-#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/5862f4fd21b4f00488a56657e198864625d117b8/jaconf-eng/lib.typ#L9-L35")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
+#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L7-L12")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 
 ```typ
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
 // Theorem environments
 #let thmja = thmplain.with(base: {}, separator: [#h(0.5em)], titlefmt: strong, inset: (top: 0em, left: 0em))
-#let definition = thmja("definition", context{text(font: query(<gothic-font>).first().value)[定義]})
-#let lemma = thmja("lemma", context{text(font: query(<gothic-font>).first().value)[補題]})
-#let theorem = thmja("theorem", context{text(font: query(<gothic-font>).first().value)[定理]})
-#let corollary = thmja("corollary", context{text(font: query(<gothic-font>).first().value)[系]})
-#let proof = thmproof("proof", context{text(font: query(<gothic-font>).first().value)[証明]}, separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
+#let definition = thmja("definition", text(font: "Noto Sans CJK JP")[定義])
+#let lemma = thmja("lemma", text(font: "Noto Sans CJK JP")[補題])
+#let theorem = thmja("theorem", text(font: "Noto Sans CJK JP")[定理])
+#let corollary = thmja("corollary", text(font: "Noto Sans CJK JP")[系])
+#let proof = thmproof("proof", text(font: "Noto Sans CJK JP")[証明], separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
 // Enable packages.
 #show: thmrules.with(qed-symbol: $square$)
 ```

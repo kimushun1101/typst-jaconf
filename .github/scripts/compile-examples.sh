@@ -7,7 +7,7 @@ version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' typst.toml)
 
 # 版がずれた import は Typst Universe から公開版を取ってきてしまい、
 # repo の src を検証できないので、先に照合する
-stale=$(grep -rnoE '@preview/jaconf:[0-9.]+' README.md template examples \
+stale=$(grep -rnoE '@preview/jaconf:[0-9.]+' README.md template examples tests \
   | grep -v "@preview/jaconf:$version\$" || true)
 if [ -n "$stale" ]; then
   echo "imports not matching typst.toml version $version:" >&2
@@ -33,9 +33,11 @@ compile template/main.typ "$out_dir/template.pdf"
 # examples/example.typ の import 行を学会ごとに切り替えたコピーを作る
 for conf in mscs rengo rsj-conf sci sice-si; do
   src="examples/_ci-$conf.typ"
+  # 切り替えるのは冒頭の #show: temp.with( までの import 行だけ
+  # (本文のコード例にも同じ import 行がある)
   sed -E \
-    -e 's|^#import "([a-z-]+)/lib.typ": ([a-z-]+) as temp|// &|' \
-    -e "s|^// #import \"$conf/lib.typ\": $conf as temp|#import \"$conf/lib.typ\": $conf as temp|" \
+    -e '1,/^#show: temp.with/s|^#import "([a-z-]+)/lib.typ": ([a-z-]+) as temp|// &|' \
+    -e "1,/^#show: temp.with/s|^// #import \"$conf/lib.typ\": $conf as temp|#import \"$conf/lib.typ\": $conf as temp|" \
     examples/example.typ > "$src"
   if ! grep -q "^#import \"$conf/lib.typ\"" "$src"; then
     echo "import line for $conf not found in examples/example.typ" >&2

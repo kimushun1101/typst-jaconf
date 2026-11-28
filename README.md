@@ -16,6 +16,11 @@ This is a template for **academic conference papers in Japanese**.
 
 日本語でより詳細な情報をお求めの方は[Zennの記事](https://zenn.dev/kimushun1101/articles/typst-template)をご覧ください。
 
+## 動作環境
+
+- Typst 0.14.2 以上が必要です。
+- デフォルトのフォント Noto Sans CJK JP と Noto Serif CJK JP は Typst に同梱されていません。これらのフォントをインストールするか、`font-heading` と `font-main` でお使いのコンピュータにあるフォントを指定してください。使用可能なフォントは `typst fonts` で確認できます。
+
 ## 関数
 
 このテンプレートが提供する `jaconf` 関数は、以下の名前付き引数を持ちます。
@@ -24,7 +29,7 @@ This is a template for **academic conference papers in Japanese**.
   - `title`: 日本語タイトル
   - `title-en`: 英語タイトル
   - `authors`: 日本語著者名とその所属
-  - `authors`: 英語著者名とその所属
+  - `authors-en`: 英語著者名とその所属
   - `abstract`: 概要
   - `keywords`: キーワード。配列で渡してください
 - フォント名
@@ -41,7 +46,9 @@ This is a template for **academic conference papers in Japanese**.
   - `front-matter-order`: 前付けのコンテンツの表示順番。カスタムコンテンツの追加も利用可能。
   - `front-matter-spacing`: 前付けの各コンテンツ間のスペース
   - `front-matter-margin`: 前付けと本文とのマージン
+  - `abstract-margin`: アブストラクトの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`
   - `abstract-language`: アブストラクトの言語。これによってアブストラクトのフォントが決まります。
+  - `keywords-margin`: キーワードリストの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`
   - `keywords-language`: キーワードリストの言語。これによってキーワードのフォントが決まります。
   - `bibliography-style`: 参考文献リストの体裁
 - 見出し　Headings
@@ -127,6 +134,31 @@ This is a template for **academic conference papers in Japanese**.
 = はじめに
 本文を記載していく。
 ```
+
+## 参考文献の体裁
+
+`bibliography-style` には、このパッケージに同梱している `"sice.csl"` と `"rsj.csl"`、および Typst の組み込みスタイル名 (`"ieee"` など) を文字列で指定できます。
+独自の CSL ファイルを使う場合には、文字列ではなく `bytes(read("my.csl"))` のように読み込んだ内容を渡してください。
+文字列で渡すとパッケージ内のファイルとして探されるため、`file not found` のエラーになります。
+
+```typ
+#show: jaconf.with(
+  bibliography-style: bytes(read("my.csl")),
+)
+```
+
+## 学会別のサンプル
+
+[examples](https://github.com/kimushun1101/typst-jaconf/tree/main/examples) に、以下の 5 種類の学会に似せたサンプルを用意しています。
+
+- `mscs`: 制御部門マルチシンポジウム
+- `rengo`: 自動制御連合講演会
+- `rsj-conf`: 日本ロボット学会学術講演会
+- `sci`: システム制御情報学会 研究発表講演会
+- `sice-si`: SICE SI部門講演会
+
+`example.typ` の先頭にある `#import` の行のコメントアウトを切り替えることで、使用する学会を選べます。
+ご自身のプロジェクトで使う場合には、使用する学会のディレクトリにある `lib.typ` と CSL ファイルをコピーしてください。
 
 ## 定理環境
 
