@@ -1,6 +1,6 @@
 name: "CJK Typst compile steps"
 
-description: "Composite action providing checkout, cache, fonts and Typst setup. Optionally runs a compile command."
+description: "Composite action installing CJK fonts and Typst, then compiling input_file. The caller must run actions/checkout first."
 
 inputs:
   input_file:
@@ -11,19 +11,14 @@ inputs:
     description: "The output file from typst compile."
     required: false
     default: 'test-compile-doc.pdf'
+  typst-version:
+    description: "Typst version passed to setup-typst."
+    required: false
+    default: 'latest'
 
 runs:
   using: composite
   steps:
-    - name: Checkout
-      uses: actions/checkout@v4
-
-    - name: Cache apt debs (fonts)
-      uses: actions/cache@v4
-      with:
-        path: /var/cache/apt/archives/*.deb
-        key: apt-${{ runner.os }}
-
     - name: Install fonts
       shell: bash
       run: |
@@ -34,8 +29,15 @@ runs:
           fonts-noto-cjk-extra
 
     - name: Setup Typst
-      uses: typst-community/setup-typst@v3
+      uses: typst-community/setup-typst@v5
+      with:
+        typst-version: ${{ inputs.typst-version }}
 
     - name: Run compile command
       shell: bash
-      run: typst compile --root . ${{ inputs.input_file }} ${{ inputs.output_file }}
+      env:
+        INPUT_FILE: ${{ inputs.input_file }}
+        OUTPUT_FILE: ${{ inputs.output_file }}
+      run: |
+        mkdir -p "$(dirname "$OUTPUT_FILE")"
+        typst compile --root . "$INPUT_FILE" "$OUTPUT_FILE"

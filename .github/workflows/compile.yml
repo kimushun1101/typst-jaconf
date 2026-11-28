@@ -2,19 +2,46 @@ name: Compile test document
 
 on:
   push:
-    branches-ignore:
+    branches:
       - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
-  deploy:
+  compile:
+    name: Compile (Typst ${{ matrix.typst }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        # 0.14.2 は typst.toml の compiler と揃える
+        typst: ['0.14.2', 'latest']
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+
+      - name: Check minimum Typst version matches typst.toml
+        if: matrix.typst != 'latest'
+        env:
+          MATRIX_TYPST: ${{ matrix.typst }}
+        run: |
+          compiler=$(sed -n 's/^compiler *= *"\(.*\)"/\1/p' typst.toml)
+          if [ "$compiler" != "$MATRIX_TYPST" ]; then
+            echo "typst.toml compiler ($compiler) differs from matrix ($MATRIX_TYPST)" >&2
+            exit 1
+          fi
 
       - name: CJK Typst compile steps
         uses: ./.github/actions/typst-steps
         with:
           input_file: tests/test-compile-doc.typ
           output_file: test-compile-doc.pdf
+          typst-version: ${{ matrix.typst }}
+
+      - name: Compile template and examples with local package
+        run: .github/scripts/compile-examples.sh out
