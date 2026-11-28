@@ -223,7 +223,7 @@ typst watch main.typ
 == 論文情報の編集 <sec:paper-info>
 `typst init`で作成されるmain.typ の文頭にある以下のようなコードを解説します。
 ```typ
-#import "@preview/jaconf:0.7.1": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -371,7 +371,7 @@ tableのcolumnsの数に応じて、文字列の配列が自動的に整列さ�
   ここで、`definition`, `lemma`, `theorem`, `corollary`, `proof`は `lib.typ`で定義している関数であり、`#import`しなければ使用できません。
 ]
 ```typ
-#import "@preview/jaconf:0.7.1": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, appendix
 ```
 さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L3")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
 #red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L7-L12")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
