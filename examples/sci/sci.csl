@@ -2,8 +2,8 @@
 <style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only">
   <info>
     <title>Annual Conference of the Institute of Systems, Control and Information Engineers</title>
-    <id>http://www.zotero.org/styles/ac-sci</id>
-    <link href="http://www.zotero.org/styles/ac-sci" rel="self"/>
+    <id>https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl</id>
+    <link href="https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl" rel="self"/>
     <link href="https://rengo66.sice.jp/manuscript/" rel="documentation"/>
     <author>
       <name>Shunsuke Kimura</name>
@@ -15,7 +15,7 @@
     <category field="generic-base"/>
     <summary>システム制御情報学会フォーマット</summary>
     <updated>2024-07-06T21:04:32+00:00</updated>
-    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <rights license="https://spdx.org/licenses/MIT-0.html">MIT No Attribution</rights>
   </info>
   <locale>
     <terms>

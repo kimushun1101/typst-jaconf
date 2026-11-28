@@ -4,7 +4,7 @@
   <info>
     <title>The Society of Instrument and Control Engineers</title>
     <title-short>SICE</title-short>
-    <id>https://github.com/kimushun1101/typst-jaconf/blob/main/libs/mscs/sice.csl</id>
+    <id>https://github.com/kimushun1101/typst-jaconf/blob/main/src/sice.csl</id>
     <link href="https://www.sice.or.jp/wp-content/uploads/file/trans/tebiki.pdf" rel="documentation"/>
     <author>
       <name>Shunsuke Kimura</name>
@@ -14,7 +14,7 @@
     <category citation-format="numeric"/>
     <summary>計測自動制御学会の参考文献引用フォーマット</summary>
     <updated>2024-03-30T14:26:30+00:00</updated>
-    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <rights license="https://spdx.org/licenses/MIT-0.html">MIT No Attribution</rights>
   </info>
   <locale>
     <terms>

@@ -4,7 +4,7 @@
   <info>
     <title>rsj conference</title>
     <title-short>rsj conf</title-short>
-    <id>https://github.com/kimushun1101/typst-jaconf/blob/main/libs/rsj-conf/rsj-conf.csl</id>
+    <id>https://github.com/kimushun1101/typst-jaconf/blob/main/src/rsj.csl</id>
     <link rel="self" href="https://github.com/kimushun1101"/>
     <link href="https://www.rsj.or.jp/pub/jrsj/info/toukou.html" rel="documentation"/>
     <author>
@@ -15,7 +15,7 @@
     <category citation-format="numeric"/>
     <summary>RSJ conference paper format</summary>
     <updated>2024-03-30T14:26:30+00:00</updated>
-    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+    <rights license="https://spdx.org/licenses/MIT-0.html">MIT No Attribution</rights>
   </info>
   <locale>
     <style-options punctuation-in-quote="false"/>
