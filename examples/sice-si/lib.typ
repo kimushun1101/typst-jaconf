@@ -38,7 +38,7 @@
     front-matter-spacing: 1.5em,
     front-matter-margin: 2.0em,
     abstract-language: "en",  // "ja" or "en"
-    bibliography-style: bytes(read("sice-si.csl")),  // "sice.csl", "rsj.csl", "ieee", etc.
+    bibliography-style: bytes(read("sice-si.csl")),  // 独自の CSL は bytes(read(...)) で渡す。"sice.csl", "rsj.csl", "ieee" などは文字列で指定できる
     // 見出し Headings
     heading-abstract: [Abstract:],
     heading-bibliography: [参考文献],

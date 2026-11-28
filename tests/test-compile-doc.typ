@@ -24,9 +24,9 @@
   column-gutter: 4%+0pt,
   spacing-heading: 1.2em,
   bibliography-style: "sice.csl",  // "sice.csl", "rsj.csl", "ieee", etc.
-  abstract-margin: (top: 1.5em, bottom: 1.5em, left: 0.7cm, right: 0.7cm),
+  abstract-margin: (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm),
   abstract-language: "en",  // "ja" or "en"
-  keywords-margin: (top: 1.5em, bottom: 1.5em, left: 0.7cm, right: 0.7cm),
+  keywords-margin: (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm),
   keywords-language: "en",  // "ja" or "en"
   front-matter-order: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),  // 独自コンテンツの追加も可能
   front-matter-spacing: 1.5em,
@@ -90,9 +90,8 @@ GitHubに慣れていればテンプレートリポジトリを使用して、�
 == Visual Studio Code による執筆
 エディターソフトのこだわりが無い方にはVisual Studio Code (VS Code)の使用をオススメします。
 VS Code の拡張機能であるTinymist Typstをインストールすれば、そのPreview機能によって、編集中においても現在の出力結果を常に確認できます。
-インストールされていない状態でこのディレクトリをVS Codeで開くと、拡張機能のRecommendationsにTinymist Typstが表示されるのでインストールしてください。
+このリポジトリをクローンしてVS Codeで開いた場合、Tinymist Typstがインストールされていなければ拡張機能のRecommendationsに表示されるのでインストールしてください。
 表示されない場合には、VS Codeの拡張機能検索からインストールしてください。
-また、`.vscode/settings.json` にて保存と同時にPDFファイルが作成される設定にしております。
 
 == Typst app へのアップロード
 Typst appはブラウザ上で動作するため、OSに依存しません。
@@ -135,7 +134,7 @@ cargo install --locked typst-cli
 ```
 
 === コンパイル
-ターミナルで対象のディレクトリに移り
+ターミナルで`typst init`で作成したディレクトリに移り
 ```sh
 typst compile main.typ
 ```
@@ -147,15 +146,15 @@ typst watch main.typ
 というコマンドもあります。
 
 = 原稿の体裁 <sec:format>
-このテンプレートのソースコードはcharge-ieeeとabiding-ifacconfなどのテンプレートを参考にして作成しました。
+このテンプレートのソースコードはcharged-ieeeとabiding-ifacconfなどのテンプレートを参考にして作成しました。
 テンプレートの検索はTypst Universe https://typst.app/universe ででき、そこで掲載されているテンプレートのソースコードは https://github.com/typst/packages/tree/main/packages/preview で見ることができます。
-ここで実行しているテンプレートファイルは "libs/学会名/" に格納しています。
+ここで実行しているテンプレートファイルは "src/lib.typ" に、学会別のテンプレートファイルは "examples/学会名/" に格納しています。
 体裁は2023年に公開されていた各学会のフォーマットに近づけました。
 #context{
   // 説明のために句読点をカンマとピリオドの変換を一時的に解除
   show "，": "、"
   show "．": "。"
-  [句読点は全角の "，" と "．" を使用します．main.typ に記載した"、"や"。"は自動で変換されます．]
+  [句読点は全角の "，" と "．" を使用します．`typst init`で作成されるmain.typ に記載した"、"や"。"は自動で変換されます．]
 }
 
 == レイアウトとフォント
@@ -222,9 +221,9 @@ typst watch main.typ
 = 編集の仕方 <sec:edit>
 
 == 論文情報の編集 <sec:paper-info>
-main.typ の文頭にある以下のコードを解説します。
+`typst init`で作成されるmain.typ の文頭にある以下のようなコードを解説します。
 ```typ
-#import "jaconf/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.1": jaconf, definition, lemma, theorem, corollary, proof, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -243,11 +242,11 @@ main.typ の文頭にある以下のコードを解説します。
   ……
 ```
 ここの1行目はこの原稿の体裁を設定するためのソースコードをimportしています。
-これは"jaconf"ディレクトリ以下にある"lib.typ"ファイルを指定しており、そのファイル内にある関数を読み出しています。
+これはTypst Universeで公開しているパッケージjaconfを指定しており、そのパッケージ内にある関数を読み出しています。
 3行目の`//`で始まる行はコメントアウトです。
 4行目では、1行目で読み込んだ関数を使用して、原稿体裁を作成しています。
-6行目では日本語タイトル、7行目では英語タイトル、8行目には著者一覧、9行目には英語の著者一覧を、10行目にはアブストラクト、11行目にはキーワード、13から15行目には使用するフォントファミリーを記載します。
-17行目以降もパラメーターが続きますが、詳しくは#link("https://github.com/kimushun1101/typst-jaconf/blob/main/jaconf/README.md")[jaconfのREADME]をご覧ください。 
+6行目では日本語タイトル、7行目では英語タイトル、8行目には著者一覧、9行目には英語の著者一覧を、10行目にはアブストラクト、11行目にはキーワード、13から16行目には使用するフォントファミリーを記載します。
+17行目以降もパラメーターが続きますが、詳しくは#link("https://github.com/kimushun1101/typst-jaconf/blob/main/README.md")[jaconfのREADME]をご覧ください。 
 タイトルなどで途中改行をしたい場合には、`\`で改行してください。
 アブストラクトに入力されている`lorem` 関数は英文のダミーテキストを作成してくれる関数です。
 `keywords` は`()` のリスト形式で指定されていることに注意してください。
@@ -369,22 +368,23 @@ tableのcolumnsの数に応じて、文字列の配列が自動的に整列さ�
 ```
 
 #red-warn[
-  ここで、`definition`, `lemma`, `theorem`, `corollary`, `proof`は `lib.typ`で定義している関数であり、`#import`なければ使用できません。
+  ここで、`definition`, `lemma`, `theorem`, `corollary`, `proof`は `lib.typ`で定義している関数であり、`#import`しなければ使用できません。
 ]
 ```typ
-#import "jaconf/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.1": jaconf, definition, lemma, theorem, corollary, proof, appendix
 ```
-さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/5862f4fd21b4f00488a56657e198864625d117b8/jaconf-eng/lib.typ#L9")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
-#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/5862f4fd21b4f00488a56657e198864625d117b8/jaconf-eng/lib.typ#L9-L35")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
+さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L3")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
+#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L7-L12")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 
 ```typ
+#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
 // Theorem environments
 #let thmja = thmplain.with(base: {}, separator: [#h(0.5em)], titlefmt: strong, inset: (top: 0em, left: 0em))
-#let definition = thmja("definition", context{text(font: state-font-heading.get())[定義]})
-#let lemma = thmja("lemma", context{text(font: state-font-heading.get())[補題]})
-#let theorem = thmja("theorem", context{text(font: state-font-heading.get())[定理]})
-#let corollary = thmja("corollary", context{text(font: state-font-heading.get())[系]})
-#let proof = thmproof("proof", context{text(font: state-font-heading.get())[証明]}, separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
+#let definition = thmja("definition", text(font: "Noto Sans CJK JP")[定義])
+#let lemma = thmja("lemma", text(font: "Noto Sans CJK JP")[補題])
+#let theorem = thmja("theorem", text(font: "Noto Sans CJK JP")[定理])
+#let corollary = thmja("corollary", text(font: "Noto Sans CJK JP")[系])
+#let proof = thmproof("proof", text(font: "Noto Sans CJK JP")[証明], separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
 // Enable packages.
 #show: thmrules.with(qed-symbol: $square$)
 ```
@@ -394,7 +394,7 @@ tableのcolumnsの数に応じて、文字列の配列が自動的に整列さ�
 HayagrivaというYAML形式のフォーマットに従っています。
 編集するだけであれば特に解説する必要はないと思います。
 詳細が気になる方は https://github.com/typst/hayagriva をご参照ください。
-参考文献の体裁は `libs/学会名/` にあるCSLファイルで制御しています。
+参考文献の体裁は `src/` (学会別のテンプレートでは `examples/学会名/`) にあるCSLファイルで制御しています。
 これはCitation Style LanguageというXML形式で記述されております。
 CSLファイルは著者が編集する必要はありませんが、詳細が気になる方は https://citationstyles.org/ をご参照ください。
 日本語論文として重要な点は、CSLファイルではHayagrivaで記述された `language` の属性を見て、著者表示を"カンマ区切りのみ"にするか"カンマ区切り+最終著者の前にand"にするかを決定している点です。
@@ -416,7 +416,7 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 このテンプレートは日本語論文のために作成しておりますため、日本語での投稿で構いません。もちろん英語での投稿でも問題ありません。
 誤字脱字や文法、表現など細かい修正でも大変ありがたいです。
 筆者は、Typstが普及するためには学会のフォーマットで配布されることが不可欠だと感じています。
-異なる学会のフォーマットも随時`libs`ディレクトリに追加していこうと思っております。
+異なる学会のフォーマットも随時`examples`ディレクトリに追加していこうと思っております。
 これらのファイルがTypstが普及の一助となれば幸いです。
 
 #heading(numbering: none)[謝辞]
