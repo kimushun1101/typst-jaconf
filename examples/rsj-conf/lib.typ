@@ -23,11 +23,12 @@
 ) = {
   // 英文だけの原稿 (和文の題目・著者名が空) では、その位置に英文の題目・著者名を出す
   let order = if type(front-matter-order) == str { (front-matter-order,) } else { front-matter-order }
-  let order = order.map(item => {
-    if item == "title" and title in (none, [], "") and "title-en" not in order { "title-en" }
-    else if item == "authors" and authors in (none, [], "") and "authors-en" not in order { "authors-en" }
+  let empty = (none, [], [ ], "")
+  let order = if title not in empty or authors not in empty { order } else { order.map(item => {
+    if item == "title" and "title-en" not in order { "title-en" }
+    else if item == "authors" and "authors-en" not in order { "authors-en" }
     else { item }
-  })
+  })}
   show: jaconf.with(
     // 基本 Basic
     title: title,
@@ -35,7 +36,7 @@
     authors: authors,
     authors-en: authors-en,
     abstract: abstract,
-    keywords: (),
+    keywords: none,
     // フォント名 Font family
     font-heading: font-gothic,
     font-main: font-mincho,
