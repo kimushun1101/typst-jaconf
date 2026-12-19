@@ -8,9 +8,11 @@
   ("a:\n  language: en\n  title: A\n", "a:\n\n  title: A\n"),
   ("a: {language: en-US, title: A}", "a: { title: A}"),
   ("a: {title: A, language: \"english\"}", "a: {title: A}"),
+  ("a:\n  \"language\" : eng\n  title: A\n", "a:\n\n  title: A\n"),
   ("a:\n  language: japanese\n", "a:\n  language: japanese\n"),
   ("@book{a, langid={english}, language = {american}, title={A}}", "@book{a,   title={A}}"),
   ("@book{a, title={A}, langid = \"british\"}", "@book{a, title={A}}"),
+  ("@book{a, year={2024}, % 100%\n  langid={english},\n  title={A}}", "@book{a, year={2024}, % 100%\n  \n  title={A}}"),
   ("@book{a, title={English}, langid={german}}", "@book{a, title={English}, langid={german}}"),
 ) { assert.eq(str(drop-english-language(input)), expected) }
 
