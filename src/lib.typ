@@ -66,7 +66,7 @@
 // 見出しを参照で出す時に使う文字。ラベルや脚注まで複製すると、ラベルの重複で止まったり脚注が増えたりするので除く
 #let reference-text(it) = {
   if type(it) == str { it }
-  else if it.func() in (footnote, metadata) { none }
+  else if it.func() in (footnote, metadata, hide) { none }
   else if it.func() == math.equation { math.equation(it.body) }
   else if it.func() == linebreak or it == [ ] { [ ] }
   else if it.has("children") { it.children.map(reference-text).join() }
@@ -170,7 +170,7 @@
     let el = it.element
     if el != none and el.func() == eq {
       let num = numbering(el.numbering, ..counter(eq).at(el.location()))
-      link(el.location(), if supplement-equation in (none, [], "") { num } else { [#supplement-equation #num] })
+      link(el.location(), if supplement-equation in (none, [], "") { [#num] } else { [#supplement-equation #num] })
     }
     // Sections -> n章m節l項.
     // Appendix -> 付録A.
@@ -188,7 +188,7 @@
           link(el.location(), [#sec-cnt.at(0)章#sec-cnt.at(1)節#sec-cnt.at(2)項])
         } else {
           // 4 階層目以降は呼び名がないので、見出しの番号をそのまま出す
-          link(el.location(), numbering(el.numbering, ..sec-cnt))
+          link(el.location(), [#numbering(el.numbering, ..sec-cnt)])
         }
       } else {
         link(el.location(), [
