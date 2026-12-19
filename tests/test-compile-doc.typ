@@ -1,7 +1,7 @@
 // MIT No Attribution
 // Copyright 2024, 2025 Shunsuke Kimura
 
-#import "../src/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "../src/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -223,7 +223,7 @@ typst watch main.typ
 == 論文情報の編集 <sec:paper-info>
 `typst init`で作成されるmain.typ の文頭にある以下のようなコードを解説します。
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -371,23 +371,29 @@ tableのcolumnsの数に応じて、文字列の配列が自動的に整列さ�
   ここで、`definition`, `lemma`, `theorem`, `corollary`, `proof`は `lib.typ`で定義している関数であり、`#import`しなければ使用できません。
 ]
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 ```
 さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L3")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
-#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L7-L12")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
+#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L6-L59")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 
 ```typ
-#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
+#import "@preview/ctheorems:2.0.0": thm, thm-fmt-block, thm-rules, proof as thm-proof
 // Theorem environments
-#let thmja = thmplain.with(base: {}, separator: [#h(0.5em)], titlefmt: strong, inset: (top: 0em, left: 0em))
-#let definition = thmja("definition", text(font: "Noto Sans CJK JP")[定義])
-#let lemma = thmja("lemma", text(font: "Noto Sans CJK JP")[補題])
-#let theorem = thmja("theorem", text(font: "Noto Sans CJK JP")[定理])
-#let corollary = thmja("corollary", text(font: "Noto Sans CJK JP")[系])
-#let proof = thmproof("proof", text(font: "Noto Sans CJK JP")[証明], separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
+#let thmja(counter, supplement) = thm.with(
+  supplement: text(font: "Noto Sans CJK JP", supplement),
+  counter: counter,
+  base: none,
+  fmt: thm-fmt-block.with(name-fmt: name => emph[(#name)], title-fmt: strong, body-fmt: body => body, separator: [#h(0.5em)]),
+)
+#let definition = thmja("definition", [定義])
+#let lemma = thmja("lemma", [補題])
+#let theorem = thmja("theorem", [定理])
+#let corollary = thmja("corollary", [系])
+#let proof = thm-proof.with(supplement: text(font: "Noto Sans CJK JP")[証明], counter: "proof", title-fmt: strong, separator: [#h(0.9em)])
 // Enable packages.
-#show: thmrules.with(qed-symbol: $square$)
+#show: thm-rules.with(qed-symbol: $square$)
 ```
+なお、`thm-rules`は数式にもshow ruleを設定するため、番号なしの数式がある文書では式番号がずれることがあります。
 
 == 参考文献
 参考文献は`refs.yml`に記載してください。
