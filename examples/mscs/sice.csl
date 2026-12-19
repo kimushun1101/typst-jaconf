@@ -198,9 +198,11 @@
           </group>
         </else-if>
         <else-if type="patent">
-          <text macro="title" suffix=", "/>
-          <text variable="number"/>
-          <text macro="issued"/>
+          <group delimiter=", ">
+            <text macro="title"/>
+            <text variable="number"/>
+          </group>
+          <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="article-magazine article-newspaper broadcast interview manuscript map patent personal_communication song speech thesis webpage" match="any">
           <group delimiter=", ">

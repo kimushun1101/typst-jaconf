@@ -66,21 +66,33 @@
     <choose>
       <if match="any" variable="language">
         <names variable="author">
-          <name form="short" delimiter=", "/>
+          <name form="short" delimiter="，"/>
           <label form="short" prefix=", "/>
+          <!-- 編集書など、著者がなく編者だけの文献 -->
+          <substitute>
+            <names variable="editor" suffix=" (編)">
+              <name form="short" delimiter="，"/>
+            </names>
+          </substitute>
         </names>
       </if>
       <else>
         <names variable="author">
           <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
           <label form="short" prefix=", "/>
+          <substitute>
+            <names variable="editor">
+              <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+          </substitute>
         </names>
       </else>
     </choose>
   </macro>
   <macro name="title">
     <choose>
-      <if type="book">
+      <if type="book collection" match="any">
         <choose>
           <if match="any" variable="language">
             <text variable="title"/>
@@ -132,7 +144,13 @@
   <macro name="publisher">
     <group delimiter=", ">
       <text variable="publisher"/>
-      <text variable="publisher-place"/>
+      <choose>
+        <!-- 書籍には出版地を書かない -->
+        <if type="book chapter collection" match="any"/>
+        <else>
+          <text variable="publisher-place"/>
+        </else>
+      </choose>
     </group>
   </macro>
   <macro name="event">
@@ -140,23 +158,20 @@
       <if type="paper-conference">
         <choose>
           <if variable="container-title">
-            <group delimiter=", ">
-              <choose>
-                <if match="any" variable="language">
-                  <text variable="container-title"/>
-                </if>
-                <else>
-                  <text variable="container-title" font-style="italic"/>
-                </else>
-              </choose>
-              <text variable="event-place"/>
-            </group>
+            <choose>
+              <if match="any" variable="language">
+                <text variable="container-title"/>
+              </if>
+              <else>
+                <text variable="container-title" font-style="italic"/>
+              </else>
+            </choose>
           </if>
+          <else-if match="any" variable="language">
+            <text variable="event"/>
+          </else-if>
           <else>
-            <group delimiter=", ">
-              <text variable="event"/>
-              <text variable="event-place"/>
-            </group>
+            <text variable="event" font-style="italic"/>
           </else>
         </choose>
       </if>
@@ -188,7 +203,7 @@
   <!-- 著者とその後の区切り。和文の文献は全角、欧文の文献は半角にする -->
   <macro name="author-with-colon">
     <choose>
-      <if variable="author">
+      <if variable="author editor" match="any">
         <text macro="author"/>
         <choose>
           <if match="any" variable="language">

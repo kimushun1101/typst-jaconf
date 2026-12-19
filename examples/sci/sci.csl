@@ -69,29 +69,58 @@
         <names variable="author">
           <name form="short" delimiter=", "/>
           <label form="short" prefix=", "/>
+          <!-- 編集書など、著者がなく編者だけの文献 -->
+          <substitute>
+            <names variable="editor" suffix=" (編)">
+              <name form="short" delimiter=", "/>
+            </names>
+          </substitute>
         </names>
       </if>
       <else>
         <names variable="author">
           <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
           <label form="short" prefix=", "/>
+          <substitute>
+            <names variable="editor">
+              <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+          </substitute>
         </names>
       </else>
     </choose>
   </macro>
   <macro name="title">
     <choose>
-      <if type="bill book graphic legal_case legislation motion_picture song" match="any">
-        <text variable="title"/>
+      <if type="book collection" match="any">
+        <text variable="title" font-style="italic"/>
       </if>
       <else>
         <text variable="title"/>
       </else>
     </choose>
   </macro>
+  <!-- 収録書名の後に付ける編者。「Book Title (M. Jones (ed.))」の形 -->
+  <macro name="editor">
+    <choose>
+      <if match="any" variable="language">
+        <names variable="editor" prefix=" (" suffix=" (編))">
+          <name form="short" delimiter=", "/>
+        </names>
+      </if>
+      <else>
+        <names variable="editor" prefix=" (">
+          <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+          <!-- 続く閉じ括弧は 1 つにまとめられるので、names の suffix に分けない -->
+          <label form="short" prefix=" (" suffix="))"/>
+        </names>
+      </else>
+    </choose>
+  </macro>
   <macro name="edition">
     <choose>
-      <if type="book paper-conference" match="any">
+      <if type="book chapter collection paper-conference" match="any">
         <choose>
           <if is-numeric="edition">
             <number variable="edition" form="ordinal"/>
@@ -123,7 +152,13 @@
   <macro name="publisher">
     <group delimiter=", ">
       <text variable="publisher"/>
-      <text variable="publisher-place"/>
+      <choose>
+        <!-- 書籍には出版地を書かない -->
+        <if type="book chapter collection" match="any"/>
+        <else>
+          <text variable="publisher-place"/>
+        </else>
+      </choose>
     </group>
   </macro>
   <macro name="event">
@@ -192,9 +227,22 @@
           </group>
           <text macro="issued" prefix=" "/>
         </if>
-        <else-if type="book" match="any">
+        <else-if type="book collection" match="any">
           <group delimiter=", ">
             <text macro="title"/>
+            <text macro="edition"/>
+            <text macro="page"/>
+            <text macro="publisher"/>
+          </group>
+          <text macro="issued" prefix=" "/>
+        </else-if>
+        <else-if type="chapter">
+          <group delimiter=", ">
+            <text macro="title"/>
+            <group>
+              <text variable="container-title" font-style="italic"/>
+              <text macro="editor"/>
+            </group>
             <text macro="edition"/>
             <text macro="page"/>
             <text macro="publisher"/>
@@ -210,7 +258,15 @@
           <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="webpage">
-            <text macro="access"/>
+          <choose>
+            <if variable="URL">
+              <text macro="access"/>
+            </if>
+            <else>
+              <text variable="title"/>
+              <text macro="issued" prefix=" "/>
+            </else>
+          </choose>
         </else-if>
         <else>
           <!-- Same as book -->

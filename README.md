@@ -147,8 +147,9 @@ This is a template for **academic conference papers in Japanese**.
 )
 ```
 
-同梱の CSL と学会別の CSL は、文献に `language` (BibTeX では `langid` など) が書かれているかどうかで、和文と英文を見分けます。
+同梱の CSL と学会別の CSL は、文献に `language` が書かれているかどうかで、和文と英文を見分けます。
 和文の文献には `language: japanese` のように書き、英文の文献には書かないでください。`language: en` と書くと、著者名などが和文の体裁で出力されます。
+BibTeX の形式 (`.bib`) では、`langid = {japanese}` と書いても和文と見なされません。和文の文献は `refs.yml` のような YAML 形式で書いてください。英文の文献に `langid = {english}` や `language = {english}` があると和文の体裁になるので、消してください。
 
 ## 学会別のサンプル
 
