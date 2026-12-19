@@ -31,7 +31,7 @@ This is a template for **academic conference papers in Japanese**.
   - `authors`: 日本語著者名とその所属
   - `authors-en`: 英語著者名とその所属
   - `abstract`: 概要
-  - `keywords`: キーワード。配列で渡してください
+  - `keywords`: キーワード。配列で渡してください。空の配列か `none` にすると、キーワードの行を表示しません
 - フォント名
   - `font-heading`: 見出しに使うフォント。サンセリフ体、ゴシック体などの指定を推奨。
   - `font-main`: 本文に使うフォント。セリフ体、明朝体などの指定を推奨。
@@ -46,9 +46,9 @@ This is a template for **academic conference papers in Japanese**.
   - `front-matter-order`: 前付けのコンテンツの表示順番。カスタムコンテンツの追加も利用可能。
   - `front-matter-spacing`: 前付けの各コンテンツ間のスペース
   - `front-matter-margin`: 前付けと本文とのマージン
-  - `abstract-margin`: アブストラクトの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`
+  - `abstract-margin`: アブストラクトの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`。一部のキーだけを指定すると、残りはデフォルトの値になります
   - `abstract-language`: アブストラクトの言語。これによってアブストラクトのフォントが決まります。
-  - `keywords-margin`: キーワードリストの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`
+  - `keywords-margin`: キーワードリストの余白。デフォルトは `(top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)`。一部のキーだけを指定すると、残りはデフォルトの値になります
   - `keywords-language`: キーワードリストの言語。これによってキーワードのフォントが決まります。
   - `bibliography-style`: 参考文献リストの体裁
 - 見出し　Headings

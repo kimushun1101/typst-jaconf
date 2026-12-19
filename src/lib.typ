@@ -7,7 +7,11 @@
 // ctheorems の thm-rules は使わず、必要な規則だけを jaconf() で設定する。
 // thm-rules は数式にも show rule を入れ、番号なしの数式が式番号を消費したり、
 // 利用者の数式の show rule と組み合わせると show rule の深さの上限に達したりするため。
-#let heading-font-text(body) = context text(font: query(<heading-font>).first().value, body)
+#let heading-font-text(body) = context {
+  let fonts = query(<heading-font>)
+  // jaconf() を使わない文書では、見出しフォントが決まっていないので本文のフォントのままにする
+  if fonts.len() > 0 { text(font: fonts.first().value, body) } else { body }
+}
 // 見出しと本文の組み方。ctheorems の thm-fmt-block は見出しを box で囲み、
 // 両端揃えの行で見出しの後の空白幅が変わるため、同じ組み方を自前で持つ。
 #let thm-fmt(thm, name-fmt: name => emph[(#name)], body-fmt: body => body, separator: [#h(0.5em)]) = {
@@ -58,6 +62,9 @@
   fmt: thm-fmt.with(name-fmt: emph, body-fmt: proof-body, separator: [#h(0.9em)]),
 )
 
+// abstract-margin・keywords-margin の既定値。省略されたキーを補うのにも使う
+#let default-block-margin = (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)
+
 #let jaconf(
   // 基本 Basic
   title: [タイトル],
@@ -80,9 +87,9 @@
   front-matter-order: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),  // 独自コンテンツの追加も可能
   front-matter-spacing: 1.5em,
   front-matter-margin: 2.0em,
-  abstract-margin: (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm),
+  abstract-margin: default-block-margin,  // 一部のキーだけの指定も可能
   abstract-language: "en",  // "ja" or "en"
-  keywords-margin: (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm),
+  keywords-margin: default-block-margin,  // 一部のキーだけの指定も可能
   keywords-language: "en",  // "ja" or "en"
   bibliography-style: "sice.csl",  // "sice.csl", "rsj.csl", "ieee", etc.
   // 見出し Headings
@@ -150,19 +157,25 @@
     let el = it.element
     if el != none and el.func() == eq {
       let num = numbering(el.numbering, ..counter(eq).at(el.location()))
-      link(el.location(), [#supplement-equation #num])
+      link(el.location(), if supplement-equation in (none, []) { num } else { [#supplement-equation #num] })
     }
     // Sections -> n章m節l項.
     // Appendix -> 付録A.
     else if el != none and el.func() == heading {
       let sec-cnt = counter(heading).at(el.location())
-      if el.numbering != numbering-appendix {
+      if el.numbering == none {
+        // 番号のない見出し (謝辞など) は見出しの文字を出す
+        link(el.location(), el.body)
+      } else if el.numbering != numbering-appendix {
         if el.depth == 1 {
           link(el.location(), [#sec-cnt.at(0)章])
         } else if el.depth == 2{
           link(el.location(), [#sec-cnt.at(0)章#sec-cnt.at(1)節])
         } else if el.depth == 3{
           link(el.location(), [#sec-cnt.at(0)章#sec-cnt.at(1)節#sec-cnt.at(2)項])
+        } else {
+          // 4 階層目以降は呼び名がないので、見出しの番号をそのまま出す
+          link(el.location(), numbering(el.numbering, ..sec-cnt))
         }
       } else {
         link(el.location(), [
@@ -203,14 +216,16 @@
     front-matter-order
   }
   // keywords を配列に正規化する。配列以外 (str や content) は単一要素配列として扱い、後段の join でエラーにならないようにする。
-  // none はそのまま none として保持し、ブロックごと非表示の判定に使う。
-  let keywords = if keywords == none {
+  // none と空 (空の配列・文字列・content) は none にし、ブロックごと非表示の判定に使う。
+  let keywords = if keywords in (none, (), "", []) {
     none
   } else if type(keywords) != array {
     (keywords,)
   } else {
     keywords
   }
+  let abstract-margin = default-block-margin + abstract-margin
+  let keywords-margin = default-block-margin + keywords-margin
   for item in front-matter-order {
     if item == "title" {
       if title != none and title != [] {
@@ -237,7 +252,7 @@
         v(front-matter-spacing, weak: true)
       }
     } else if item == "abstract" {
-      if abstract != none {
+      if abstract != none and abstract != [] {
         // Display abstract.
         v(abstract-margin.top, weak: true)
         grid(
@@ -301,13 +316,25 @@
 // Appendix
 #let appendix(numbering-appendix: "A.1", body) = {
   counter(heading).update(0)
-  counter(figure.where(kind: image)).update(0)
-  counter(figure.where(kind: table)).update(0)
+  let reset-figures = {
+    for kind in (image, table, raw) { counter(figure.where(kind: kind)).update(0) }
+  }
+  reset-figures
+  // 図表番号は付録の章ごとに数え直す。最初の章より前に置いた図表は最初の章の番号に含める。
+  show heading.where(level: 1): it => {
+    it
+    if it.numbering != none and counter(heading).get().first() > 1 {
+      reset-figures
+    }
+  }
   // numbering expects string or function, not accepts content.
   // For this reason, numbering-appendix is set as an argument.
   set heading(numbering: numbering-appendix)
   set figure(numbering: it => {
-    [#numbering(numbering-appendix, counter(heading).get().at(0)).#it]
+    let chapter = numbering(numbering-appendix, calc.max(counter(heading).get().first(), 1))
+    // "A.1." のように末尾に点のある体裁では、点が二重にならないようにする
+    if type(chapter) == str { chapter = chapter.trim(".", at: end) }
+    [#chapter.#it]
   })
   context{
     heading(

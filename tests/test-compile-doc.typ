@@ -374,7 +374,7 @@ tableのcolumnsの数に応じて、文字列の配列が自動的に整列さ�
 #import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 ```
 さらに元をたどると#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L3")[`lib.typ`]でctheoremsパッケージ (https://typst.app/universe/package/ctheorems) をインポートして使用しております。
-#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L6-L59")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
+#red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L6-L63")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 
 ```typ
 #import "@preview/ctheorems:2.0.0": thm, thm-fmt-block, thm-rules, proof as thm-proof
