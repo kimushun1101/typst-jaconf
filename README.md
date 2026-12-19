@@ -26,6 +26,7 @@ This is a template for **academic conference papers in Japanese**.
 このテンプレートが提供する `jaconf` 関数は、以下の名前付き引数を持ちます。
 
 - 基本　Basic
+  - `language`: 原稿の言語。`"ja"` (デフォルト) か `"en"`。詳しくは[英文の原稿](#英文の原稿)をご覧ください
   - `title`: 日本語タイトル
   - `title-en`: 英語タイトル
   - `authors`: 日本語著者名とその所属
@@ -83,6 +84,7 @@ This is a template for **academic conference papers in Japanese**.
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
   // 基本 Basic
+  language: "ja",  // 原稿の言語。"ja" or "en"。以下の auto の引数は、言語に合わせて値が決まる
   title: [日本語の学会論文Typstテンプレート \ jaconf ],
   title-en: [How to Write a Conference Paper in Japanese],
   authors: [◯ 著者姓1 著者名1、著者姓2 著者名2(○○○大学)、著者姓3 著者名3 (□□□株式会社)],
@@ -90,8 +92,8 @@ This is a template for **academic conference papers in Japanese**.
   abstract: [#lorem(80)],
   keywords: ([Typst], [conference paper writing], [manuscript format]),
   // フォント名 Font family
-  font-heading: "Noto Sans CJK JP",  // サンセリフ体、ゴシック体などの指定を推奨
-  font-main: "Noto Serif CJK JP",  // セリフ体、明朝体などの指定を推奨
+  font-heading: auto,  // ja: "Noto Sans CJK JP"、en: font-latin。サンセリフ体、ゴシック体などの指定を推奨
+  font-main: auto,  // ja: "Noto Serif CJK JP"、en: font-latin。セリフ体、明朝体などの指定を推奨
   font-latin: "New Computer Modern",
   font-math: "New Computer Modern Math",
   // 外観 Appearance
@@ -100,7 +102,7 @@ This is a template for **academic conference papers in Japanese**.
   page-number: none,  // e.g. "1/1"
   column-gutter: 4%+0pt,
   spacing-heading: 1.2em,
-  front-matter-order: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),  // 独自コンテンツの追加も可能
+  front-matter-order: auto,  // ja: ("title", "authors", "title-en", "authors-en", "abstract", "keywords")、en: 和文の "title" と "authors" を除いたもの。独自コンテンツの追加も可能
   front-matter-spacing: 1.5em,
   front-matter-margin: 2.0em,
   abstract-language: "en",  // "ja" or "en"
@@ -109,8 +111,8 @@ This is a template for **academic conference papers in Japanese**.
   // 見出し Headings
   heading-abstract: [*Abstract--*],
   heading-keywords: [*Keywords*: ],
-  heading-bibliography: [参　考　文　献],
-  heading-appendix: [付　録],
+  heading-bibliography: auto,  // ja: [参　考　文　献]、en: [References]
+  heading-appendix: auto,  // ja: [付　録]、en: [Appendix]
   // フォントサイズ Font size
   font-size-title: 16pt,
   font-size-title-en: 12pt,
@@ -121,8 +123,8 @@ This is a template for **academic conference papers in Japanese**.
   font-size-main: 10pt,
   font-size-bibliography: 9pt,
   // 補足語 Supplement
-  supplement-image: [図],
-  supplement-table: [表],
+  supplement-image: auto,  // ja: [図]、en: [Fig.]
+  supplement-table: auto,  // ja: [表]、en: [Table]
   supplement-separator: [: ],
   supplement-equation: [],  // 式、Eq. など
   // 番号付け Numbering
@@ -134,6 +136,38 @@ This is a template for **academic conference papers in Japanese**.
 = はじめに
 本文を記載していく。
 ```
+
+## 英文の原稿
+
+英文だけの原稿では、`language: "en"` を指定し、タイトルと著者名を `title-en` と `authors-en` に書いてください。
+
+```typ
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+
+#show: jaconf.with(
+  language: "en",
+  title-en: [Title in English],
+  authors-en: [\*A. First, B. Second (○○○ Univ.), and C. Third (□□□ Corp.)],
+  abstract: [#lorem(80)],
+  keywords: ([Typst], [conference paper writing], [manuscript format]),
+)
+```
+
+`language` によって、以下が変わります。
+
+| 項目 | `"ja"` | `"en"` |
+|---|---|---|
+| タイトルと著者名 | 和文と英文 | 英文だけ |
+| 見出しと本文のフォント | 和文フォント | `font-latin` (和文の文字は和文フォント) |
+| 章や節の参照 | 2章、2章1節 | Section 2、Section 2.1 |
+| 付録の参照 | 付録A.1 | Appendix A.1 |
+| 定理環境の名前 | 定義、補題、定理、系、証明 | Definition、Lemma、Theorem、Corollary、Proof |
+| 参考文献と付録の見出し | 参　考　文　献、付　録 | References、Appendix |
+| 図表の接頭辞 | 図、表 | Fig.、Table |
+| 改行の規則 | 日本語 | 英語 (単語の途中ではハイフンで改行) |
+
+余白、文字サイズ、段組み、番号と参考文献の体裁は変わりません。
+フォント、見出し、図表の接頭辞、前付けの順番は、引数で値を渡すと、言語によらずその値になります。
 
 ## 参考文献の体裁
 
@@ -171,7 +205,9 @@ BibTeX の形式 (`.bib`) では、`langid = {japanese}` と書いても和文�
 - `sci`: システム制御情報学会 研究発表講演会
 - `sice-si`: SICE SI部門講演会
 
-`example.typ` の先頭にある `#import` の行のコメントアウトを切り替えることで、使用する学会を選べます。
+和文の見本は `example.typ`、英文の見本は `example-en.typ` です。
+どちらも、先頭にある `#import` の行のコメントアウトを切り替えることで、使用する学会を選べます。
+学会別のサンプルでも `language: "en"` を指定できます。学会の指定に合わせて、一部の文字サイズも変わります。
 ご自身のプロジェクトで使う場合には、使用する学会のディレクトリにある `lib.typ` と CSL ファイルをコピーしてください。
 
 ## 定理環境

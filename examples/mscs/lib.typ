@@ -5,6 +5,7 @@
 #import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #let mscs(
+  language: "ja",  // 原稿の言語。"ja" or "en"。"en" では title-en と authors-en だけを出す
   title: [日本語タイトル],
   title-en: [],
   authors: [著者],
@@ -16,8 +17,10 @@
   font-latin: "New Computer Modern",
   body
 ) = {
+  let en = language == "en"
   show: jaconf.with(
     // 基本 Basic
+    language: language,
     title: title,
     title-en: title-en,
     authors: authors,
@@ -25,16 +28,16 @@
     abstract: abstract,
     keywords: keywords,
     // フォント名 Font family
-    font-heading: font-gothic,
-    font-main: font-mincho,
+    font-heading: if en { (font-latin, font-gothic).flatten() } else { font-gothic },
+    font-main: if en { (font-latin, font-mincho).flatten() } else { font-mincho },
     font-latin: font-latin,
     // 外観 Appearance
     bibliography-style: bytes(read("sice.csl")),
     // 見出し Headings
     heading-abstract: [*Abstract--*],
     heading-keywords: [*Key Words:*],
-    heading-bibliography: [#h(1em)参考文献],
-    heading-appendix: [#h(1em)付録],
+    heading-bibliography: if en [#h(1em)References] else [#h(1em)参考文献],
+    heading-appendix: if en [#h(1em)Appendix] else [#h(1em)付録],
     // フォントサイズ Font size
     font-size-title: 16pt,
     font-size-heading: 11pt,

@@ -20,8 +20,13 @@
   if thm.number != none { title += [ #thm.number] }
   block(width: 100%, ..thm.args, [#strong(title)#name#separator#body-fmt(thm.body)])
 }
+// 定理などの呼び名。jaconf() の language が "en" なら英語にする
+#let thm-supplement(ja, en) = heading-font-text(context {
+  let languages = query(<jaconf-language>)
+  if languages.len() > 0 and languages.first().value == "en" { en } else { ja }
+})
 #let thmja(counter, supplement) = thm.with(
-  supplement: heading-font-text(supplement),
+  supplement: supplement,
   counter: counter,
   base: none,
   fmt: thm-fmt,
@@ -31,10 +36,10 @@
     link(thm.loc, [#supplement~#thm.number])
   },
 )
-#let definition = thmja("definition", [定義])
-#let lemma = thmja("lemma", [補題])
-#let theorem = thmja("theorem", [定理])
-#let corollary = thmja("corollary", [系])
+#let definition = thmja("definition", thm-supplement([定義], [Definition]))
+#let lemma = thmja("lemma", thm-supplement([補題], [Lemma]))
+#let theorem = thmja("theorem", thm-supplement([定理], [Theorem]))
+#let corollary = thmja("corollary", thm-supplement([系], [Corollary]))
 
 // Proof: 末尾に □ をつける。#qedhere を置いた証明では、その位置に □ を出して末尾には出さない。
 #let qed-done = state("jaconf-qed-done", ())
@@ -56,7 +61,7 @@
   qed-done.update(stack => stack.slice(0, -1))
 }
 #let proof = thm.with(
-  supplement: heading-font-text[証明],
+  supplement: thm-supplement([証明], [Proof]),
   counter: "proof",
   numbering: none,
   fmt: thm-fmt.with(name-fmt: emph, body-fmt: proof-body, separator: [#h(0.9em)]),
@@ -78,8 +83,10 @@
 // abstract-margin・keywords-margin の既定値。省略されたキーを補うのにも使う
 #let default-block-margin = (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)
 
+// 既定値が auto の引数は、language によって値が変わる
 #let jaconf(
   // 基本 Basic
+  language: "ja",  // 原稿の言語。"ja" or "en"
   title: [タイトル],
   title-en: [Title in English],
   authors: [著者],
@@ -87,8 +94,8 @@
   abstract: none,
   keywords: (),
   // フォント名 Font family
-  font-heading: "Noto Sans CJK JP",  // サンセリフ体、ゴシック体などの指定を推奨
-  font-main: "Noto Serif CJK JP",  // セリフ体、明朝体などの指定を推奨
+  font-heading: auto,  // ja: "Noto Sans CJK JP"、en: font-latin。サンセリフ体、ゴシック体などの指定を推奨
+  font-main: auto,  // ja: "Noto Serif CJK JP"、en: font-latin。セリフ体、明朝体などの指定を推奨
   font-latin: "New Computer Modern",
   font-math: "New Computer Modern Math",
   // 外観 Appearance
@@ -97,7 +104,7 @@
   page-number: none,  // e.g. "1/1"
   column-gutter: 4%+0pt,
   spacing-heading: 1.2em,
-  front-matter-order: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),  // 独自コンテンツの追加も可能
+  front-matter-order: auto,  // ja: ("title", "authors", "title-en", "authors-en", "abstract", "keywords")、en: 和文の "title" と "authors" を除いたもの。独自コンテンツの追加も可能
   front-matter-spacing: 1.5em,
   front-matter-margin: 2.0em,
   abstract-margin: default-block-margin,  // 一部のキーだけの指定も可能
@@ -108,8 +115,8 @@
   // 見出し Headings
   heading-abstract: [*Abstract--*],
   heading-keywords: [*Keywords*: ],
-  heading-bibliography: [参　考　文　献],
-  heading-appendix: [付　録],
+  heading-bibliography: auto,  // ja: [参　考　文　献]、en: [References]
+  heading-appendix: auto,  // ja: [付　録]、en: [Appendix]
   // フォントサイズ Font size
   font-size-title: 16pt,
   font-size-title-en: 12pt,
@@ -120,8 +127,8 @@
   font-size-main: 10pt,
   font-size-bibliography: 9pt,
   // 補足語 Supplement
-  supplement-image: [図],
-  supplement-table: [表],
+  supplement-image: auto,  // ja: [図]、en: [Fig.]
+  supplement-table: auto,  // ja: [表]、en: [Table]
   supplement-separator: [: ],
   supplement-equation: [],  // 式、Eq. など
   // 番号付け Numbering
@@ -131,7 +138,26 @@
   // 本文
   body
 ) = {
+  assert(language in ("ja", "en"), message: "language must be \"ja\" or \"en\"")
+  let en = language == "en"
+  let default(value, ja: none, en: none) = if value != auto { value } else if language == "en" { en } else { ja }
+  // 英文では、引用符やダッシュの前の空白まで消えてしまうので適用しない
+  let remove-break-space = if en { it => it } else { remove-cjk-break-space }
+  // 英文原稿でも、和文の文献などのために和文フォントを後ろに足す
+  let font-heading = default(font-heading, ja: "Noto Sans CJK JP", en: (font-latin, "Noto Sans CJK JP").flatten())
+  let font-main = default(font-main, ja: "Noto Serif CJK JP", en: (font-latin, "Noto Serif CJK JP").flatten())
+  let front-matter-order = default(
+    front-matter-order,
+    ja: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),
+    en: ("title-en", "authors-en", "abstract", "keywords"),
+  )
+  let heading-bibliography = default(heading-bibliography, ja: [参　考　文　献], en: [References])
+  let heading-appendix = default(heading-appendix, ja: [付　録], en: [Appendix])
+  let supplement-image = default(supplement-image, ja: [図], en: [Fig.])
+  let supplement-table = default(supplement-table, ja: [表], en: [Table])
+
   // Set metadata.
+  [#metadata(language) <jaconf-language>]
   [#metadata(font-heading) <heading-font>]
   [#metadata(heading-appendix) <appendix-heading>]
 
@@ -144,7 +170,7 @@
   show raw.where(block: true): codly.new
 
   // Set document metadata.
-  set document(title: title)
+  set document(title: if en { title-en } else { title })
 
   // Configure the page.
   set page(
@@ -152,7 +178,7 @@
     margin: paper-margin,
     numbering: page-number
   )
-  set text(font-size-main, font: font-main, lang: "ja")
+  set text(font-size-main, font: font-main, lang: language)
   set par(leading: 0.5em, justify: true, spacing: 0.6em, first-line-indent: (amount: 1em, all: true))
 
   // Configure equations.
@@ -172,13 +198,22 @@
       let num = numbering(el.numbering, ..counter(eq).at(el.location()))
       link(el.location(), if supplement-equation in (none, [], "") { [#num] } else { [#supplement-equation #num] })
     }
-    // Sections -> n章m節l項.
-    // Appendix -> 付録A.
+    // Sections -> n章m節l項. (en: Section n.m.l)
+    // Appendix -> 付録A. (en: Appendix A)
     else if el != none and el.func() == heading {
       let sec-cnt = counter(heading).at(el.location())
       if el.numbering == none {
         // 番号のない見出し (謝辞など) は見出しの文字を出す
         link(el.location(), reference-text(el.body))
+      } else if en {
+        // "1." のように末尾に点のある体裁では、点を除く
+        let num = numbering(el.numbering, ..sec-cnt)
+        if type(num) == str { num = num.trim(".", at: end) }
+        // @sec[Sec.] のように補足語が指定されていれば、それを使う
+        let supplement = if it.supplement != auto { it.supplement }
+          else if el.numbering == numbering-appendix { [Appendix] }
+          else { [Section] }
+        link(el.location(), if supplement in (none, [], "") { [#num] } else { [#supplement~#num] })
       } else if el.numbering != numbering-appendix {
         if el.depth == 1 {
           link(el.location(), [#sec-cnt.at(0)章])
@@ -277,7 +312,7 @@
               font: if abstract-language == "ja" { font-main }
                 else { font-latin }
             )
-            [#heading-abstract #h(0.5em) #remove-cjk-break-space(abstract)]
+            [#heading-abstract #h(0.5em) #remove-break-space(abstract)]
           },
           []
         )
@@ -323,7 +358,7 @@
   }
 
   // Display the paper's contents.
-  remove-cjk-break-space(body)
+  remove-break-space(body)
 }
 
 // 文献データから英語の言語指定 (YAML の language、BibTeX の langid・language) を取り除く。

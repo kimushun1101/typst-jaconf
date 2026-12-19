@@ -5,6 +5,7 @@
 #import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix as jaconf-appendix
 
 #let rsj-conf(
+  language: "ja",  // 原稿の言語。"ja" or "en"。"en" では title-en と authors-en だけを出す
   title: [日本語タイトル],
   title-en: [],
   authors: [著者],
@@ -17,21 +18,17 @@
   abstract-language: "en",
   // 和文原稿には英文の題目・著者名を併記しない。レター同時投稿で併記する場合には、
   // ("title", "authors", "title-en", "authors-en", "abstract") を渡す
-  front-matter-order: ("title", "authors", "abstract"),
+  front-matter-order: auto,
   numbering-appendix: "A.1.",  // 変える時は #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
   body
 ) = {
-  // 英文だけの原稿 (和文の題目・著者名が空) では、その位置に英文の題目・著者名を出す
-  let order = if type(front-matter-order) == str { (front-matter-order,) } else { front-matter-order }
-  // 空白やコメントだけの欄も空とみなす
-  let blank(it) = it in (none, [], [ ], "", parbreak()) or (type(it) == content and it.has("children") and it.children.all(blank))
-  let order = if not blank(title) or not blank(authors) { order } else { order.map(item => {
-    if item == "title" and "title-en" not in order { "title-en" }
-    else if item == "authors" and "authors-en" not in order { "authors-en" }
-    else { item }
-  })}
+  let en = language == "en"
+  let front-matter-order = if front-matter-order != auto { front-matter-order }
+    else if en { ("title-en", "authors-en", "abstract") }
+    else { ("title", "authors", "abstract") }
   show: jaconf.with(
     // 基本 Basic
+    language: language,
     title: title,
     title-en: title-en,
     authors: authors,
@@ -39,25 +36,25 @@
     abstract: abstract,
     keywords: none,
     // フォント名 Font family
-    font-heading: font-gothic,
-    font-main: font-mincho,
+    font-heading: if en { (font-latin, font-gothic).flatten() } else { font-gothic },
+    font-main: if en { (font-latin, font-mincho).flatten() } else { font-mincho },
     font-latin: font-latin,
     // 外観 Appearance
     spacing-heading: 10pt,
-    front-matter-order: order,
+    front-matter-order: front-matter-order,
     bibliography-style: bytes(read("rsj-conf.csl")),
     abstract-language: abstract-language,
     // 見出し Headings
     heading-abstract: [#h(1em)],
-    heading-bibliography: block(width: 100%, align(center)[参　考　文　献]),
-    heading-appendix: block(width: 100%, align(center)[付　録]),
+    heading-bibliography: block(width: 100%, align(center, if en [References] else [参　考　文　献])),
+    heading-appendix: block(width: 100%, align(center, if en [Appendix] else [付　録])),
     // フォントサイズ Font size
     font-size-title: 18pt,
     font-size-heading: 11pt,
     font-size-bibliography: 9pt,
     // 補足語 Supplement
-    supplement-image: [図],
-    supplement-table: [表],
+    supplement-image: if en [Fig.] else [図],
+    supplement-table: if en [Table] else [表],
     supplement-separator: [　],
     // 番号付け Numbering
     // 章は「1.」、節以下は「1.1」「1.1.1」

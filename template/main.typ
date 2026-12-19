@@ -6,6 +6,7 @@
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
   // 基本 Basic
+  language: "ja",  // 原稿の言語。"ja" or "en"。以下の auto の引数は、言語に合わせて値が決まる
   title: [日本語の学会論文Typstテンプレート \ jaconf ],
   title-en: [How to Write a Conference Paper in Japanese],
   authors: [◯ 著者姓1 著者名1、著者姓2 著者名2(○○○大学)、著者姓3 著者名3 (□□□株式会社)],
@@ -13,8 +14,8 @@
   abstract: [#lorem(80)],
   keywords: ([Typst], [conference paper writing], [manuscript format]),
   // フォント名 Font family
-  font-heading: "Noto Sans CJK JP",  // サンセリフ体、ゴシック体などの指定を推奨
-  font-main: "Noto Serif CJK JP",  // セリフ体、明朝体などの指定を推奨
+  font-heading: auto,  // ja: "Noto Sans CJK JP"、en: font-latin。サンセリフ体、ゴシック体などの指定を推奨
+  font-main: auto,  // ja: "Noto Serif CJK JP"、en: font-latin。セリフ体、明朝体などの指定を推奨
   font-latin: "New Computer Modern",
   font-math: "New Computer Modern Math",
   // 外観 Appearance
@@ -23,7 +24,7 @@
   page-number: none,  // e.g. "1/1"
   column-gutter: 4%+0pt,
   spacing-heading: 1.2em,
-  front-matter-order: ("title", "authors", "title-en", "authors-en", "abstract", "keywords"),  // 独自コンテンツの追加も可能
+  front-matter-order: auto,  // ja: ("title", "authors", "title-en", "authors-en", "abstract", "keywords")、en: 和文の "title" と "authors" を除いたもの。独自コンテンツの追加も可能
   front-matter-spacing: 1.5em,
   front-matter-margin: 2.0em,
   abstract-margin: (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm),
@@ -34,8 +35,8 @@
   // 見出し Headings
   heading-abstract: [*Abstract--*],
   heading-keywords: [*Keywords*: ],
-  heading-bibliography: [参　考　文　献],
-  heading-appendix: [付　録],
+  heading-bibliography: auto,  // ja: [参　考　文　献]、en: [References]
+  heading-appendix: auto,  // ja: [付　録]、en: [Appendix]
   // フォントサイズ Font size
   font-size-title: 16pt,
   font-size-title-en: 12pt,
@@ -46,8 +47,8 @@
   font-size-main: 10pt,
   font-size-bibliography: 9pt,
   // 補足語 Supplement
-  supplement-image: [図],
-  supplement-table: [表],
+  supplement-image: auto,  // ja: [図]、en: [Fig.]
+  supplement-table: auto,  // ja: [表]、en: [Table]
   supplement-separator: [: ],
   supplement-equation: [],  // 式、Eq. など
   // 番号付け Numbering
