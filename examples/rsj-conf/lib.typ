@@ -10,11 +10,14 @@
   authors: [著者],
   authors-en: [],
   abstract: none,
-  keywords: (),
+  keywords: (),  // 執筆要領ではキーワードは不要なので、渡しても表示しない
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern",
   abstract-language: "en",
+  // 和文原稿には英文の題目・著者名を併記しない。レター同時投稿で併記する場合には、
+  // ("title", "authors", "title-en", "authors-en", "abstract") を渡す
+  front-matter-order: ("title", "authors", "abstract"),
   body
 ) = {
   show: jaconf.with(
@@ -31,26 +34,29 @@
     font-latin: font-latin,
     // 外観 Appearance
     spacing-heading: 10pt,
+    front-matter-order: front-matter-order,
     bibliography-style: bytes(read("rsj-conf.csl")),
     abstract-language: abstract-language,
     // 見出し Headings
     heading-abstract: [#h(1em)],
-    heading-bibliography: [#align(center, [参　考　文　献])],
-    heading-appendix: [#align(center, [付　録])],
+    heading-bibliography: block(width: 100%, align(center)[参　考　文　献]),
+    heading-appendix: block(width: 100%, align(center)[付　録]),
     // フォントサイズ Font size
-    // font-size-heading: 10pt,
-    font-size-bibliography: 10pt,
+    font-size-title: 18pt,
+    font-size-heading: 11pt,
+    font-size-bibliography: 9pt,
     // 補足語 Supplement
     supplement-image: [図],
     supplement-table: [表],
     supplement-separator: [　],
     // 番号付け Numbering
-    numbering-headings: "1.1.",
+    // 章は「1.」、節以下は「1.1」「1.1.1」
+    numbering-headings: (..n) => numbering(if n.pos().len() == 1 { "1." } else { "1.1" }, ..n),
     numbering-appendix: "A.1.",  // #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
   )
   body
 }
 
-#let appendix(body) = {
-  jaconf-appendix(numbering-appendix: "A.1.", body)
+#let appendix(numbering-appendix: "A.1.", body) = {
+  jaconf-appendix(numbering-appendix: numbering-appendix, body)
 }

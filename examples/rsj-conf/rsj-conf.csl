@@ -185,7 +185,14 @@
   <bibliography entry-spacing="0" second-field-align="flush">
     <layout suffix=".">
       <text variable="citation-number" prefix="[" suffix="]"/>
-      <text macro="author" suffix=", "/>
+      <choose>
+        <if match="any" variable="language">
+          <text macro="author" suffix="："/>
+        </if>
+        <else>
+          <text macro="author" suffix=": "/>
+        </else>
+      </choose>
       <choose>
         <if type="article-journal">
           <group delimiter=", ">
