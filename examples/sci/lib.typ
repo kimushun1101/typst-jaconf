@@ -43,8 +43,8 @@
     font-size-main: 10pt,
     font-size-bibliography: 10pt,
     // 補足語 Supplement
-    supplement-image: [Fig.],
-    supplement-table: [Table],
+    supplement-image: [図],
+    supplement-table: [表],
     supplement-separator: [: ],
   )
   body
