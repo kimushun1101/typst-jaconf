@@ -14,12 +14,17 @@
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern",
-  // 要項の指定は上 25mm、下 30mm 以上。文字の端が少しはみ出すので、上下は 1mm 広くしている。変える時は 4 辺とも指定する
+  // 要項の指定は上 25mm、下 30mm 以上。文字の端が少しはみ出すので、上下は 1mm 広くしている。一部の辺だけの指定も可能
   paper-margin: (top: 26mm, bottom: 31mm, left: 18mm, right: 18mm),
   body
 ) = {
   // 行末の句読点やハイフンを余白にはみ出させない
   set text(overhang: false)
+  // 指定のない辺は要項の値で補う
+  let paper-margin = if type(paper-margin) == dictionary {
+    let fill(side, axis, default) = paper-margin.at(side, default: paper-margin.at(axis, default: paper-margin.at("rest", default: default)))
+    paper-margin + (top: fill("top", "y", 26mm), bottom: fill("bottom", "y", 31mm), left: fill("left", "x", 18mm), right: fill("right", "x", 18mm))
+  } else { paper-margin }
   show: jaconf.with(
     // 基本 Basic
     title: title,
