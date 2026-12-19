@@ -130,8 +130,8 @@ typst watch main.typ
 }
 
 == レイアウトとフォント
-#let margin-mm(side) = context [#calc.round(page.margin.at(side).length.mm(), digits: 1) mm]
-用紙サイズは A4、余白は上 #margin-mm("top")、下 #margin-mm("bottom")、左 #margin-mm("left")、右 #margin-mm("right") です。
+用紙サイズは A4 です。
+余白は学会ごとに異なり、"examples/学会名/lib.typ" の `paper-margin` で決めています。指定がなければ、上 20 mm、下 27 mm、左右 20 mm です。
 タイトル、著者、アブストラクトはシングルコラム、本文はダブルコラムです。
 アブストラクトは、本文より左右の余白を広く取っています。
 
@@ -225,7 +225,7 @@ example.typ の文頭にある以下のコードを解説します。
 3から6行目は他のテンプレートを用意しており、2行目と交換してコメントアウトを切り替えることで、そのテンプレートを適用できます。
 9行目では、2行目で読み込んだ関数を使用して、原稿体裁を作成しています。
 11行目では日本語タイトル、12行目では英語タイトル、13行目には著者一覧、14行目には英語の著者一覧を、15行目にはアブストラクト、16行目にはキーワード、18から19行目には使用するフォントファミリーを記載します。
-欧文のフォントは学会ごとに決めており、変更したい場合には`font-latin`で指定できます。
+英語のタイトルやアブストラクト、参考文献の英数字のフォントは学会ごとに決めており、`font-latin`で変更できます。
 タイトルなどで途中改行をしたい場合には、`\`で改行してください。
 アブストラクトに入力されている`lorem` 関数は英文のダミーテキストを作成してくれる関数です。
 `keywords` は`()` のリスト形式で指定されていることに注意してください。
@@ -269,6 +269,7 @@ $ u = K_P e + K_I integral_0^t e d t $ <eq:PI-controller>
 
 == 図と表
 SVGとPNGの表示例としては以下の通りです。
+コード例のキャプションは、英語で書く学会の場合です。
 ```typ
   #figure(
     placement: bottom,
@@ -419,14 +420,14 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 = 付録の書き方 <appendix:edit>
 参考文献の後ろに付録を付けたい場合には、
 ```typ
-  #show: appendix.with(numbering-appendix: "A.1")
+  #show: appendix
 ```
 を追加してください。
 その場所に`heading-appendix`で設定した文字が挿入されます。
 それ以降に見出しを書くことで、章番号が`numbering-appendix`で設定した体裁で見出しがつきます。
-`"A.1"`ではアルファベット順につきます。
-`#show: appendix.with(numbering-appendix`の値を変更する場合には、
-`lib.typ`で`jaconf`関数に渡す`numbering-appendix`の値も合わせて変更してください（`rsj-conf`では`#show: temp.with(`の引数で変更できます）。
+章番号はアルファベット順につきます。
+体裁を変更する場合には、`#show: appendix.with(numbering-appendix: "A.1")`のように指定し、
+`lib.typ`で`jaconf`関数に渡す`numbering-appendix`も同じ値にしてください。`rsj-conf`では、`#show: temp.with(`の引数に同じ値を渡します。
 これを怠ると、@appendix:edit のようなラベルがうまく機能しません。
 
 また、@sec:theorem に示す定理環境と同様に、
