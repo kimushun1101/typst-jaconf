@@ -16,10 +16,11 @@
   font-latin: ("Times New Roman", "Libertinus Serif"),  // 先頭から順に探す。無いフォントがあると警告が出る
   body
 ) = {
-  // 本文の英数字にも font-latin を使い、和文は font-mincho で組む
+  // 本文の英数字にも font-latin を使い、和文と、和欧で共通の記号 (引用符など) は font-mincho で組む
+  let latin = regex("[^\u{00B7}\u{2013}\u{2014}\u{2018}\u{2019}\u{201C}\u{201D}\u{2025}-\u{2027}\u{2E3A}\u{2E80}-\u{9FFF}\u{F900}-\u{FAFF}\u{FF00}-\u{FFEF}\u{20000}-\u{3FFFF}]")
   let to-array(font) = if type(font) == array { font } else { (font,) }
   let font-main = (
-    ..to-array(font-latin).map(name => (name: name, covers: "latin-in-cjk")),
+    ..to-array(font-latin).map(font => (covers: latin) + if type(font) == str { (name: font) } else { font }),
     ..to-array(font-mincho),
   )
   show: jaconf.with(
@@ -72,9 +73,13 @@
   // 節の見出しは 11pt、図表の「Fig. 1」「Table 1」は太字
   show heading.where(level: 2): set text(size: 11pt)
   show figure.caption: it => context {
-    strong[#it.supplement~#it.counter.display(it.numbering)]
-    it.separator
-    it.body
+    if it.numbering == none or it.supplement in (none, []) {
+      it
+    } else {
+      strong[#it.supplement~#it.counter.display(it.numbering)]
+      it.separator
+      it.body
+    }
   }
   body
 }
