@@ -31,16 +31,18 @@
     // 外観 Appearance
     bibliography-style: bytes(read("sice.csl")),
     // 見出し Headings
-    heading-abstract: [*Abstract--* #h(0.5em)],
-    heading-keywords: [*Key Words*: #h(1em)],
+    heading-abstract: [*Abstract--*],
+    heading-keywords: [*Key Words:*],
     heading-bibliography: [#h(1em)参考文献],
     heading-appendix: [#h(1em)付録],
     // フォントサイズ Font size
-    font-size-title: 18pt,
+    font-size-title: 16pt,
+    font-size-heading: 11pt,
+    font-size-abstract: 9pt,
     // 補足語 Supplement
     supplement-image: [Fig.],
     supplement-table: [Table],
-    supplement-separator: [ ],
+    supplement-separator: [: ],
   )
   body
 }
