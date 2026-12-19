@@ -81,11 +81,28 @@
   </macro>
   <macro name="title">
     <choose>
-      <if type="bill book graphic legal_case legislation motion_picture song" match="any">
-        <text variable="title"/>
+      <if type="book">
+        <text variable="title" font-style="italic"/>
       </if>
       <else>
         <text variable="title"/>
+      </else>
+    </choose>
+  </macro>
+  <!-- 収録書名の後に付ける編者。「Book Title (M. Jones (ed.))」の形 -->
+  <macro name="editor">
+    <choose>
+      <if match="any" variable="language">
+        <names variable="editor" prefix=" (" suffix=" (編))">
+          <name form="short" delimiter=", "/>
+        </names>
+      </if>
+      <else>
+        <names variable="editor" prefix=" (">
+          <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+          <!-- 続く閉じ括弧は 1 つにまとめられるので、names の suffix に分けない -->
+          <label form="short" prefix=" (" suffix="))"/>
+        </names>
       </else>
     </choose>
   </macro>
@@ -121,7 +138,16 @@
     </group>
   </macro>
   <macro name="publisher">
-    <text variable="publisher"/>
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <choose>
+        <!-- 書籍には出版地を書かない -->
+        <if type="book chapter" match="any"/>
+        <else>
+          <text variable="publisher-place"/>
+        </else>
+      </choose>
+    </group>
   </macro>
   <macro name="event">
     <choose>
@@ -199,9 +225,12 @@
           <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="chapter">
-          <text macro="title" suffix="; "/>
           <group delimiter=", ">
-            <text variable="container-title" font-style="italic"/>
+            <text macro="title"/>
+            <group>
+              <text variable="container-title" font-style="italic"/>
+              <text macro="editor"/>
+            </group>
             <text macro="edition"/>
             <text macro="page"/>
             <text macro="publisher"/>

@@ -130,7 +130,16 @@
     </group>
   </macro>
   <macro name="publisher">
-    <text variable="publisher"/>
+    <group delimiter=", ">
+      <text variable="publisher"/>
+      <choose>
+        <!-- 書籍には出版地を書かない -->
+        <if type="book chapter" match="any"/>
+        <else>
+          <text variable="publisher-place"/>
+        </else>
+      </choose>
+    </group>
   </macro>
   <macro name="event">
     <choose>
