@@ -34,11 +34,11 @@
     abstract-language: "en",  // "ja" or "en"
     // 見出し Headings
     heading-abstract: [*Abstract:*],
-    heading-keywords: [*Keywords*:],
+    heading-keywords: [*Keywords:*],
     heading-bibliography: [参考文献],
     heading-appendix: [付録],
     // フォントサイズ Font size
-    font-size-heading: 10pt,
+    font-size-heading: 11pt,
     font-size-bibliography: 10pt,
     // 補足語 Supplement
     supplement-image: [Fig.],
