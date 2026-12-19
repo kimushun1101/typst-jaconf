@@ -23,8 +23,9 @@
 ) = {
   // 英文だけの原稿 (和文の題目・著者名が空) では、その位置に英文の題目・著者名を出す
   let order = if type(front-matter-order) == str { (front-matter-order,) } else { front-matter-order }
-  let empty = (none, [], [ ], "")
-  let order = if title not in empty or authors not in empty { order } else { order.map(item => {
+  // 空白やコメントだけの欄も空とみなす
+  let blank(it) = it in (none, [], [ ], "", parbreak()) or (type(it) == content and it.has("children") and it.children.all(blank))
+  let order = if not blank(title) or not blank(authors) { order } else { order.map(item => {
     if item == "title" and "title-en" not in order { "title-en" }
     else if item == "authors" and "authors-en" not in order { "authors-en" }
     else { item }
