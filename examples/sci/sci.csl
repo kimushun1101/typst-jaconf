@@ -91,7 +91,7 @@
   </macro>
   <macro name="edition">
     <choose>
-      <if type="book paper-conference" match="any">
+      <if type="book chapter paper-conference" match="any">
         <choose>
           <if is-numeric="edition">
             <number variable="edition" form="ordinal"/>
@@ -121,10 +121,7 @@
     </group>
   </macro>
   <macro name="publisher">
-    <group delimiter=", ">
-      <text variable="publisher"/>
-      <text variable="publisher-place"/>
-    </group>
+    <text variable="publisher"/>
   </macro>
   <macro name="event">
     <choose>
@@ -201,6 +198,16 @@
           </group>
           <text macro="issued" prefix=" "/>
         </else-if>
+        <else-if type="chapter">
+          <text macro="title" suffix="; "/>
+          <group delimiter=", ">
+            <text variable="container-title" font-style="italic"/>
+            <text macro="edition"/>
+            <text macro="page"/>
+            <text macro="publisher"/>
+          </group>
+          <text macro="issued" prefix=" "/>
+        </else-if>
         <else-if type="paper-conference">
           <text macro="title" suffix="; "/>
           <group delimiter=", ">
@@ -210,7 +217,15 @@
           <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="webpage">
-            <text macro="access"/>
+          <choose>
+            <if variable="URL">
+              <text macro="access"/>
+            </if>
+            <else>
+              <text variable="title"/>
+              <text macro="issued" prefix=" "/>
+            </else>
+          </choose>
         </else-if>
         <else>
           <!-- Same as book -->

@@ -66,7 +66,7 @@
     <choose>
       <if match="any" variable="language">
         <names variable="author">
-          <name form="short" delimiter=", "/>
+          <name form="short" delimiter="，"/>
           <label form="short" prefix=", "/>
         </names>
       </if>
@@ -130,33 +130,27 @@
     </group>
   </macro>
   <macro name="publisher">
-    <group delimiter=", ">
-      <text variable="publisher"/>
-      <text variable="publisher-place"/>
-    </group>
+    <text variable="publisher"/>
   </macro>
   <macro name="event">
     <choose>
       <if type="paper-conference">
         <choose>
           <if variable="container-title">
-            <group delimiter=", ">
-              <choose>
-                <if match="any" variable="language">
-                  <text variable="container-title"/>
-                </if>
-                <else>
-                  <text variable="container-title" font-style="italic"/>
-                </else>
-              </choose>
-              <text variable="event-place"/>
-            </group>
+            <choose>
+              <if match="any" variable="language">
+                <text variable="container-title"/>
+              </if>
+              <else>
+                <text variable="container-title" font-style="italic"/>
+              </else>
+            </choose>
           </if>
+          <else-if match="any" variable="language">
+            <text variable="event"/>
+          </else-if>
           <else>
-            <group delimiter=", ">
-              <text variable="event"/>
-              <text variable="event-place"/>
-            </group>
+            <text variable="event" font-style="italic"/>
           </else>
         </choose>
       </if>
