@@ -112,7 +112,7 @@ typst compile example.typ
 ```
 
 これ以降の見出し番号と図表番号が、付録の番号に変わります。
-`jaconf` に `numbering-appendix` を渡した場合には、`#show: appendix.with(numbering-appendix: "A.1")` のように同じ値を渡してください。
+番号の体裁は、`jaconf` の引数 `numbering-appendix` で変えられます。
 
 ## 参考文献
 
@@ -222,4 +222,4 @@ typst compile example.typ
 |---|---|---|
 | `numbering-headings` | `"1.1"` | 本文の見出し番号の体裁 |
 | `numbering-equation` | `"(1)"` | 式番号の体裁 |
-| `numbering-appendix` | `"A.1"` | 付録の見出し番号の体裁。変える場合には、[`appendix` の呼び出し](#付録)にも同じ値を渡してください |
+| `numbering-appendix` | `"A.1"` | 付録の見出し番号の体裁 |

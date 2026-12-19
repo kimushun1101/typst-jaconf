@@ -71,7 +71,7 @@
     // 章は「1.」、節以下は「1.1」「1.1.1」
     numbering-headings: (..n) => numbering(if n.pos().len() == 1 { "1." } else { "1.1" }, ..n),
     numbering-equation: "(1)",
-    numbering-appendix: "A.1",  // #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
+    numbering-appendix: "A.1",
   )
   // 節の見出しは 11pt、図表の「Fig. 1」「Table 1」は太字
   show heading.where(level: 2): set text(size: 11pt)

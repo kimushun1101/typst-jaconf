@@ -2,7 +2,7 @@
 // Copyright 2024, 2025 Shunsuke Kimura
 
 #let conference-name = "日本ロボット学会学術講演会"
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix as jaconf-appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #let rsj-conf(
   language: "ja",  // 原稿の言語。"ja" or "en"。"en" では title-en と authors-en だけを出す
@@ -19,7 +19,7 @@
   // 和文原稿には英文の題目・著者名を併記しない。レター同時投稿で併記する場合には、
   // ("title", "authors", "title-en", "authors-en", "abstract") を渡す
   front-matter-order: auto,
-  numbering-appendix: "A.1.",  // 変える時は #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
+  numbering-appendix: "A.1.",
   body
 ) = {
   let en = language == "en"
@@ -62,8 +62,4 @@
     numbering-appendix: numbering-appendix,
   )
   body
-}
-
-#let appendix(numbering-appendix: "A.1.", body) = {
-  jaconf-appendix(numbering-appendix: numbering-appendix, body)
 }

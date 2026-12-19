@@ -54,7 +54,7 @@
   // 番号付け Numbering
   numbering-headings: "1.1",
   numbering-equation: "(1)",
-  numbering-appendix: "A.1",  // #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
+  numbering-appendix: "A.1",
 )
 
 // この文書特有の関数を定義
@@ -199,7 +199,7 @@ $ u = K_P e + K_I integral_0^t e d t $ <eq:PI-controller>
 = 付録の書き方 <appendix:edit>
 参考文献の後ろに付録を付けたい場合には、
 ```typ
-  #show: appendix.with(numbering-appendix: "A.1")
+  #show: appendix
 ```
 を追加してください。
 その場所に`heading-appendix`で設定した文字（デフォルトでは「付　録」）が挿入されます。
@@ -213,9 +213,7 @@ $ u = K_P e + K_I integral_0^t e d t $ <eq:PI-controller>
   caption: [$sqrt(x)$ のグラフ],
 ) <fig:appendix>
 
-`#show: appendix.with(numbering-appendix`の値を変更する場合には、
-`#show: temp.with(`の引数である`numbering-appendix`の値も合わせて変更してください。
-見出し番号をデフォルトから変更した際にこれを怠ると、付録の番号と@appendix:edit のようなラベルの番号の表記が一致しなくなります。
+体裁を変更する場合には、`#show: jaconf.with(`の引数である`numbering-appendix`の値を変更してください。@appendix:edit のような参照にも反映されます。
 
 また、@sec:theorem に示す定理環境と同様に、
 #red-warn[`appendix`はこのテンプレートで定義している関数です。]

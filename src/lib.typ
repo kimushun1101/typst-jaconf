@@ -134,7 +134,7 @@
   // 番号付け Numbering
   numbering-headings: "1.1",
   numbering-equation: "(1)",
-  numbering-appendix: "A.1",  // #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
+  numbering-appendix: "A.1",
   // 本文
   body
 ) = {
@@ -160,6 +160,7 @@
   [#metadata(language) <jaconf-language>]
   [#metadata(font-heading) <heading-font>]
   [#metadata(heading-appendix) <appendix-heading>]
+  [#metadata(numbering-appendix) <appendix-numbering>]
 
   // Enable packages.
   show figure.where(kind: "thm-env"): it => {
@@ -202,6 +203,9 @@
     // Appendix -> 付録A. (en: Appendix A)
     else if el != none and el.func() == heading {
       let sec-cnt = counter(heading).at(el.location())
+      // appendix() の始まりと終わりの間にあれば、付録の見出し
+      let count-before(label) = query(selector(label).before(el.location())).len()
+      let in-appendix = count-before(<appendix-start>) > count-before(<appendix-end>)
       if el.numbering == none {
         // 番号のない見出し (謝辞など) は見出しの文字を出す
         link(el.location(), reference-text(el.body))
@@ -211,10 +215,10 @@
         if type(num) == str { num = num.trim(".", at: end) }
         // @sec[Sec.] のように補足語が指定されていれば、それを使う
         let supplement = if it.supplement != auto { it.supplement }
-          else if el.numbering == numbering-appendix { [Appendix] }
+          else if in-appendix { [Appendix] }
           else { [Section] }
         link(el.location(), if supplement in (none, [], "") { [#num] } else { [#supplement~#num] })
-      } else if el.numbering != numbering-appendix {
+      } else if not in-appendix {
         if el.depth == 1 {
           link(el.location(), [#sec-cnt.at(0)章])
         } else if el.depth == 2{
@@ -387,7 +391,12 @@
 }
 
 // Appendix
-#let appendix(numbering-appendix: "A.1", body) = {
+// jaconf() に渡した numbering-appendix で番号を付ける
+#let numbering-from-jaconf(..n) = numbering(query(<appendix-numbering>).first().value, ..n)
+// numbering-appendix を渡すと、jaconf() に渡した値より優先する
+#let appendix(numbering-appendix: auto, body) = {
+  let numbering-appendix = if numbering-appendix == auto { numbering-from-jaconf } else { numbering-appendix }
+  [#metadata(none) <appendix-start>]
   counter(heading).update(0)
   // 利用者が kind を付けた図 (アルゴリズムなど) も数え直す。定理環境は章をまたいで数えるので除く
   let reset-figures = context {
@@ -403,8 +412,6 @@
       reset-figures
     }
   }
-  // numbering expects string or function, not accepts content.
-  // For this reason, numbering-appendix is set as an argument.
   set heading(numbering: numbering-appendix)
   set figure(numbering: it => {
     let chapter = numbering(numbering-appendix, calc.max(counter(heading).get().first(), 1))
@@ -419,4 +426,5 @@
     )
   }
   body
+  [#metadata(none) <appendix-end>]
 }
