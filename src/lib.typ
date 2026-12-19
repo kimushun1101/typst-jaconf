@@ -326,6 +326,29 @@
   remove-cjk-break-space(body)
 }
 
+// 文献データから英語の言語指定 (YAML の language、BibTeX の langid・language) を取り除く。
+// CSL では language の有無しか調べられず、英語の指定があると和文の体裁になるため。
+// 使い方: #bibliography(drop-english-language(read("refs.yml")))
+#let drop-english-language(data) = {
+  let data = if type(data) == bytes { str(data) } else { data }
+  let yaml = "language:[ \\t]*[\"']?(?:en(?:[-_][a-z0-9]+)*|english)[\"']?"
+  let name = "(?:american|australian|british|canadian|english|newzealand|ukenglish|usenglish)"
+  let bib = "(?:langid|language)\\s*=\\s*(?:\\{\\s*" + name + "\\s*\\}|\"\\s*" + name + "\\s*\")"
+  // YAML で 1 行に 1 項目を書く形
+  data = data.replace(regex("(?im)^[ \\t]*" + yaml + "[ \\t]*(?:#.*)?\\r?$"), "")
+  // {language: en, title: ...} の形と BibTeX。langid と language が続くと 1 回では片方しか消えないので、2 回行う
+  for _ in range(2) {
+    data = data.replace(
+      regex("(?i)([{,]\\s*)(?:" + yaml + "|" + bib + ")\\s*([,}])"),
+      it => {
+        let (before, after) = it.captures
+        if after == "," { before } else { "}" }
+      },
+    )
+  }
+  bytes(data)
+}
+
 // Appendix
 #let appendix(numbering-appendix: "A.1", body) = {
   counter(heading).update(0)
