@@ -5,7 +5,7 @@
     <title>The Society of Instrument and Control Engineers</title>
     <title-short>SICE</title-short>
     <id>https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sice-si/sice-si.csl</id>
-    <link href="https://www.sice.or.jp/wp-content/uploads/file/trans/tebiki.pdf" rel="documentation"/>
+    <link href="https://sice-si.org/si2026/paper_style.php" rel="documentation"/>
     <author>
       <name>Shunsuke Kimura</name>
       <email>kimushun1101@gmail.com</email>
@@ -34,7 +34,7 @@
       <term name="ordinal-11">th</term>
       <term name="ordinal-12">th</term>
       <term name="ordinal-13">th</term>
-      <term name="page-range-delimiter">/</term>
+      <term name="page-range-delimiter">–</term>
     </terms>
   </locale>
   <macro name="edition">
@@ -175,11 +175,13 @@
         <else-if type="paper-conference">
           <group delimiter=", ">
             <text macro="title"/>
-            <text macro="event"/>
+            <group delimiter=" ">
+              <text macro="event"/>
+              <text macro="issued"/>
+            </group>
             <text macro="locators"/>
             <text macro="page"/>
           </group>
-          <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="book" match="any">
           <group delimiter=", ">
