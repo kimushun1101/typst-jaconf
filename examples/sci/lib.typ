@@ -10,7 +10,7 @@
   authors: [著者],
   authors-en: [],
   abstract: none,
-  keywords: (),
+  keywords: (),  // ページレイアウトにキーワードはないので、渡しても表示しない
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern",
@@ -29,6 +29,9 @@
     font-main: font-mincho,
     font-latin: font-latin,
     // 外観 Appearance
+    paper-margin: (top: 25mm, bottom: 30mm, left: 18mm, right: 18mm),
+    front-matter-order: ("title", "title-en", "authors", "authors-en", "abstract"),
+    abstract-margin: (top: 1em, bottom: 1em, left: 10mm, right: 10mm),
     bibliography-style: bytes(read("sci.csl")),
     // 見出し Headings
     heading-abstract: [*Abstract--*],

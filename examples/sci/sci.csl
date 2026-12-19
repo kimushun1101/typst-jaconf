@@ -4,7 +4,7 @@
     <title>Annual Conference of the Institute of Systems, Control and Information Engineers</title>
     <id>https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl</id>
     <link href="https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl" rel="self"/>
-    <link href="https://rengo66.sice.jp/manuscript/" rel="documentation"/>
+    <link href="https://sci26.iscie.or.jp/info/cfp/" rel="documentation"/>
     <author>
       <name>Shunsuke Kimura</name>
       <email>kimushun1101@gmail.com</email>
@@ -99,7 +99,7 @@
             </group>
           </if>
           <else>
-            <text variable="edition" text-case="capitalize-first" suffix="."/>
+            <text variable="edition" text-case="capitalize-first"/>
           </else>
         </choose>
       </if>
@@ -197,6 +197,7 @@
         <else-if type="book" match="any">
           <group delimiter=", ">
             <text macro="title"/>
+            <text macro="edition"/>
             <text macro="page"/>
             <text macro="publisher"/>
           </group>
