@@ -13,9 +13,15 @@
   keywords: (),  // 執筆要領の構成にキーワードはないので、渡しても表示しない
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
-  font-latin: "New Computer Modern",
+  font-latin: ("Times New Roman", "Libertinus Serif"),  // 先頭から順に探す。無いフォントがあると警告が出る
   body
 ) = {
+  // 本文の英数字にも font-latin を使い、和文は font-mincho で組む
+  let to-array(font) = if type(font) == array { font } else { (font,) }
+  let font-main = (
+    ..to-array(font-latin).map(name => (name: name, covers: "latin-in-cjk")),
+    ..to-array(font-mincho),
+  )
   show: jaconf.with(
     // 基本 Basic
     title: title,
@@ -26,7 +32,7 @@
     keywords: keywords,
     // フォント名 Font family
     font-heading: font-gothic,
-    font-main: font-mincho,
+    font-main: font-main,
     font-latin: font-latin,
     // 外観 Appearance
     paper-margin: (top: 20mm, bottom: 27mm, x: 15mm),
