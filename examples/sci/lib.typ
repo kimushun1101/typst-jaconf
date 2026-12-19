@@ -14,8 +14,12 @@
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern",
+  // 要項の指定は上 25mm、下 30mm 以上。文字の端が少しはみ出すので、上下は 1mm 広くしている。変える時は 4 辺とも指定する
+  paper-margin: (top: 26mm, bottom: 31mm, left: 18mm, right: 18mm),
   body
 ) = {
+  // 行末の句読点やハイフンを余白にはみ出させない
+  set text(overhang: false)
   show: jaconf.with(
     // 基本 Basic
     title: title,
@@ -29,7 +33,7 @@
     font-main: font-mincho,
     font-latin: font-latin,
     // 外観 Appearance
-    paper-margin: (top: 25mm, bottom: 30mm, left: 18mm, right: 18mm),
+    paper-margin: paper-margin,
     front-matter-order: ("title", "title-en", "authors", "authors-en", "abstract"),
     abstract-margin: (top: 1em, bottom: 1em, left: 10mm, right: 10mm),
     bibliography-style: bytes(read("sci.csl")),
