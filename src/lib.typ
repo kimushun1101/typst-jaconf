@@ -300,6 +300,8 @@
     } else if item == "abstract" {
       if abstract not in (none, [], "") {
         // Display abstract.
+        // 和文の文字が無い要旨では、引用符やダッシュの前の空白を残すため、空白を除く処理をしない
+        let abstract = if repr(abstract).contains(regex("[\\p{Hiragana}\\p{Katakana}\\p{Han}]")) { remove-break-space(abstract) } else { abstract }
         let abstract-margin = default-block-margin + abstract-margin
         v(abstract-margin.top, weak: true)
         grid(
@@ -312,7 +314,7 @@
               font: if abstract-language == "ja" { font-main }
                 else { font-latin }
             )
-            [#heading-abstract #h(0.5em) #remove-break-space(abstract)]
+            [#heading-abstract #h(0.5em) #abstract]
           },
           []
         )
