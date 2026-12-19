@@ -1,7 +1,20 @@
 // MIT No Attribution
 // Copyright 2024, 2025 Shunsuke Kimura
 
-#import "../src/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "../src/lib.typ": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix, drop-english-language
+
+// 英語の言語指定だけが消えることの確認
+#for (input, expected) in (
+  ("a:\n  language: en\n  title: A\n", "a:\n\n  title: A\n"),
+  ("a: {language: en-US, title: A}", "a: { title: A}"),
+  ("a: {title: A, language: \"english\"}", "a: {title: A}"),
+  ("a:\n  \"language\" : eng\n  title: A\n", "a:\n\n  title: A\n"),
+  ("a:\n  language: japanese\n", "a:\n  language: japanese\n"),
+  ("@book{a, langid={english}, language = {american}, title={A}}", "@book{a,   title={A}}"),
+  ("@book{a, title={A}, langid = \"british\"}", "@book{a, title={A}}"),
+  ("@book{a, year={2024}, % 100%\n  langid={english},\n  title={A}}", "@book{a, year={2024}, % 100%\n  \n  title={A}}"),
+  ("@book{a, title={English}, langid={german}}", "@book{a, title={English}, langid={german}}"),
+) { assert.eq(str(drop-english-language(input)), expected) }
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
