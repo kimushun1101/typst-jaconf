@@ -5,6 +5,7 @@
 #import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #let sci(
+  language: "ja",  // 原稿の言語。"ja" or "en"。"en" では title-en と authors-en だけを出す
   title: [日本語タイトル],
   title-en: [],
   authors: [著者],
@@ -18,6 +19,7 @@
   paper-margin: (top: 26mm, bottom: 31mm, left: 18mm, right: 18mm),
   body
 ) = {
+  let en = language == "en"
   // 行末の句読点やハイフンを余白にはみ出させない
   set text(overhang: false)
   // 指定のない辺は要項の値で補う
@@ -29,6 +31,7 @@
   } else { paper-margin }
   show: jaconf.with(
     // 基本 Basic
+    language: language,
     title: title,
     title-en: title-en,
     authors: authors,
@@ -36,26 +39,26 @@
     abstract: abstract,
     keywords: keywords,
     // フォント名 Font family
-    font-heading: font-gothic,
-    font-main: font-mincho,
+    font-heading: if en { (font-latin, font-gothic).flatten() } else { font-gothic },
+    font-main: if en { (font-latin, font-mincho).flatten() } else { font-mincho },
     font-latin: font-latin,
     // 外観 Appearance
     paper-margin: paper-margin,
-    front-matter-order: ("title", "title-en", "authors", "authors-en", "abstract"),
+    front-matter-order: if en { ("title-en", "authors-en", "abstract") } else { ("title", "title-en", "authors", "authors-en", "abstract") },
     abstract-margin: (top: 1em, bottom: 1em, left: 10mm, right: 10mm),
     bibliography-style: bytes(read("sci.csl")),
     // 見出し Headings
     heading-abstract: [*Abstract--*],
     heading-keywords: [*Keywords*: ],
-    heading-bibliography: [参考文献],
-    heading-appendix: [付録],
+    heading-bibliography: if en [References] else [参考文献],
+    heading-appendix: if en [Appendix] else [付録],
     // フォントサイズ Font size
     font-size-heading: 12pt,
     font-size-main: 10pt,
     font-size-bibliography: 10pt,
     // 補足語 Supplement
-    supplement-image: [図],
-    supplement-table: [表],
+    supplement-image: if en [Fig.] else [図],
+    supplement-table: if en [Table] else [表],
     supplement-separator: [: ],
   )
   body

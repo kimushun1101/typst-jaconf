@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# template/main.typ と examples の 5 学会分を、repo の src を
+# template/main.typ と examples の 5 学会分 (和文と英文) を、repo の src を
 # @preview/jaconf:<typst.toml の version> として見せてコンパイルする。
 set -euo pipefail
 
@@ -30,20 +30,22 @@ compile() {
 
 compile template/main.typ "$out_dir/template.pdf"
 
-# examples/example.typ の import 行を学会ごとに切り替えたコピーを作る
-for conf in mscs rengo rsj-conf sci sice-si; do
-  src="examples/_ci-$conf.typ"
-  # 切り替えるのは冒頭の #show: temp.with( までの import 行だけ
-  # (本文のコード例にも同じ import 行がある)
-  sed -E \
-    -e '1,/^#show: temp.with/s|^#import "([a-z-]+)/lib.typ": ([a-z-]+) as temp|// &|' \
-    -e "1,/^#show: temp.with/s|^// #import \"$conf/lib.typ\": $conf as temp|#import \"$conf/lib.typ\": $conf as temp|" \
-    examples/example.typ > "$src"
-  if ! grep -q "^#import \"$conf/lib.typ\"" "$src"; then
-    echo "import line for $conf not found in examples/example.typ" >&2
+# 見本 (和文と英文) の import 行を学会ごとに切り替えたコピーを作る
+for sample in example example-en; do
+  for conf in mscs rengo rsj-conf sci sice-si; do
+    src="examples/_ci-$sample-$conf.typ"
+    # 切り替えるのは冒頭の #show: temp.with( までの import 行だけ
+    # (本文のコード例にも同じ import 行がある)
+    sed -E \
+      -e '1,/^#show: temp.with/s|^#import "([a-z-]+)/lib.typ": ([a-z-]+) as temp|// &|' \
+      -e "1,/^#show: temp.with/s|^// #import \"$conf/lib.typ\": $conf as temp|#import \"$conf/lib.typ\": $conf as temp|" \
+      "examples/$sample.typ" > "$src"
+    if ! grep -q "^#import \"$conf/lib.typ\"" "$src"; then
+      echo "import line for $conf not found in examples/$sample.typ" >&2
+      rm -f "$src"
+      exit 1
+    fi
+    compile "$src" "$out_dir/$sample-$conf.pdf"
     rm -f "$src"
-    exit 1
-  fi
-  compile "$src" "$out_dir/example-$conf.pdf"
-  rm -f "$src"
+  done
 done
