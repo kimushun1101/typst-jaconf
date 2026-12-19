@@ -2,7 +2,7 @@
 // Copyright 2024, 2025 Shunsuke Kimura
 
 #let conference-name = "システム制御情報学会 研究発表講演会"
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "@preview/jaconf:0.8.0": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #let sci(
   language: "ja",  // 原稿の言語。"ja" or "en"。"en" では title-en と authors-en だけを出す

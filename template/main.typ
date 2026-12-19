@@ -1,7 +1,7 @@
 // MIT No Attribution
 // Copyright 2024, 2025 Shunsuke Kimura
 
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "@preview/jaconf:0.8.0": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -131,7 +131,7 @@ $ u = K_P e + K_I integral_0^t e d t $ <eq:PI-controller>
 定理などのタイトルフォントを`font-heading`（見出しのフォント）にしています。
 #red-warn[`definition`, `lemma`, `theorem`, `corollary`, `proof`はこのテンプレートで定義している関数です。]
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "@preview/jaconf:0.8.0": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 ```
 #red-warn[他のテンプレートを使用する際には#link("https://github.com/kimushun1101/typst-jaconf/blob/main/src/lib.typ#L6-L63")[`lib.typ`のコード]を参考に、以下のようにご自身のコード内で定義および有効化をしてください。]
 

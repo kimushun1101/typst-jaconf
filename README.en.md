@@ -7,7 +7,7 @@
 Install Typst 0.15.0 or later, and create `main.typ` with the following content.
 
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "@preview/jaconf:0.8.0": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #show: jaconf.with(
   language: "en",
@@ -86,7 +86,7 @@ Write the references in a BibTeX file or a Hayagriva YAML file. Set `bibliograph
 Do not write `language` or `langid` in English entries, because the bundled styles format such entries as Japanese ones. If your reference manager exports these fields, remove them with `drop-english-language`. The file itself is not changed.
 
 ```typ
-#import "@preview/jaconf:0.7.2": drop-english-language
+#import "@preview/jaconf:0.8.0": drop-english-language
 
 #bibliography(drop-english-language(read("refs.bib")))
 ```
