@@ -75,12 +75,12 @@
 本稿では、このテンプレートファイルの使い方および Typst による執筆作業の概要について解説します。
 この原稿のソースコードは https://github.com/kimushun1101/typst-jaconf で公開しております。
 ご要望や修正の提案があれば、Issue や Pull Request でお知らせください。筆者に届く形であればSNSなど他の手段でも構いません。
-Typst の概要についてお知りになりたい方は、https://github.com/kimushun1101/How-to-use-typst-for-paper-jp にもスライド形式の資料を用意しておりますので、ぜひこちらもご覧ください。
+Typst の概要についてお知りになりたい方は、https://github.com/kimushun1101/How-to-use-typst-for-paper-ja にもスライド形式の資料を用意しておりますので、ぜひこちらもご覧ください。
 
 = テンプレートファイルの使い方 <sec:usage>
 
 == コードの例
-数式番号は @eq:system のように数式の右側に、図のタイトルは "@fig:quadratic タイトル名"のように図の下部に、表のタイトルは "@tab:fonts タイトル名" のように図の上部につきます。
+数式番号は @eq:system のように数式の右側に、図のタイトルは "@fig:quadratic タイトル名"のように図の下部に、表のタイトルは "@tab:fonts タイトル名" のように表の上部につきます。
 投稿先に応じてキャプションの言語は日本語や英語で指定されるかと思いますので、指示に従ってください。
 
 === 数式

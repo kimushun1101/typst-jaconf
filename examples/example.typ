@@ -20,7 +20,6 @@
   // フォント名 Font family
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
-  font-latin: "New Computer Modern"
 )
 
 // この文書特有の関数を定義
@@ -33,6 +32,12 @@
 #show "、": "，"
 #show "。": "．"
 
+// 図表の説明の言語は学会の指定に合わせる。この見本は学会を切り替えて使うため、関数で選んでいる
+// 実際の原稿では、caption に指定の言語の説明を直接書けばよい
+#let caption-ja-or-en(ja, en) = {
+  if conference-name in ("日本ロボット学会学術講演会", "システム制御情報学会 研究発表講演会") { ja } else { en }
+}
+
 = はじめに <sec:info>
 これは#conference-name;のサンプルを参考に作成しています。
 #red-warn[実用の際には適宜投稿先の規定を必ずご確認ください。]
@@ -44,7 +49,7 @@
 本稿では、このテンプレートファイルの使い方および Typst による執筆作業の概要について解説します。
 この原稿のソースコードは https://github.com/kimushun1101/typst-jaconf で公開しております。
 ご要望や修正の提案があれば、Issue や Pull Request でお知らせください。筆者に届く形であればSNSなど他の手段でも構いません。
-Typst の概要についてお知りになりたい方は、https://github.com/kimushun1101/How-to-use-typst-for-paper-jp にもスライド形式の資料を用意しておりますので、ぜひこちらもご覧ください。
+Typst の概要についてお知りになりたい方は、https://github.com/kimushun1101/How-to-use-typst-for-paper-ja にもスライド形式の資料を用意しておりますので、ぜひこちらもご覧ください。
 
 = テンプレートファイルの使い方 <sec:usage>
 GitHub に慣れていればテンプレートリポジトリを使用して、新しいリポジトリを作成してクローン。不慣れであれば zip ダウンロードして展開してください。
@@ -117,7 +122,7 @@ typst watch main.typ
 このテンプレートのソースコードはcharged-ieeeとabiding-ifacconfなどのテンプレートを参考にして作成しました。
 テンプレートの検索はTypst Universe https://typst.app/universe ででき、そこで掲載されているテンプレートのソースコードは https://github.com/typst/packages/tree/main/packages/preview で見ることができます。
 ここで実行しているテンプレートファイルは "examples/学会名/" に格納しています。
-体裁は2023年に公開されていた各学会のフォーマットに近づけました。
+体裁は、各学会が公開している執筆要領や見本に近づけました。
 #context{
   show "，": "、"
   show "．": "。"
@@ -125,37 +130,41 @@ typst watch main.typ
 }
 
 == レイアウトとフォント
-用紙サイズは A4、縦250 mm、横170 mm の枠内に収まるようにしています。
-余白は、上 20 mm、下27 mm、左20 mm、右20 mm とします。
+#let margin-mm(side) = context [#calc.round(page.margin.at(side).length.mm(), digits: 1) mm]
+用紙サイズは A4、余白は上 #margin-mm("top")、下 #margin-mm("bottom")、左 #margin-mm("left")、右 #margin-mm("right") です。
 タイトル、著者、アブストラクトはシングルコラム、本文はダブルコラムです。
-アブストラクトは左右に 0.7 cm 余白を取っています。
+アブストラクトは、本文より左右の余白を広く取っています。
 
 フォントの設定は @tab:fonts の通りです。
+文字のサイズは学会ごとに異なり、"examples/学会名/lib.typ" で `jaconf` 関数に渡す引数で決めています。
+指定のない引数は、`jaconf` 関数のデフォルト値になります。
+ただし、`sice-si` の節のタイトルは、同じファイルの中で 11 pt に指定しています。
 ここで、ゴシック体や明朝体の具体的なフォントファミリーは @sec:paper-info のコード内で設定しています。
 
 #figure(
   placement: bottom,
-  caption: [フォントの設定],
+  caption: caption-ja-or-en[フォントの設定][Font settings],
   table(
     columns: 3,
     stroke: none,
     table.header(
       [項目],
-      [サイズ (pt)],
+      [サイズの引数],
       [フォント],
     ),
     table.hline(),
-    [#text(18pt, "タイトル")], [18], [ゴシック体],
-    [#text(12pt, "著者名")], [12], [ゴシック体],
-    [#text(12pt, "章タイトル")], [12], [ゴシック体],
-    [節、小節、本文], [10], [明朝体],
-    [#text(9pt, "参考文献")], [9], [明朝体],
+    [タイトル], [`font-size-title`], [ゴシック体],
+    [著者名], [`font-size-authors`], [明朝体],
+    [章タイトル], [`font-size-heading`], [ゴシック体],
+    [節、項のタイトル], [`font-size-main`], [ゴシック体],
+    [本文], [`font-size-main`], [明朝体],
+    [参考文献], [`font-size-bibliography`], [明朝体],
   )
 ) <tab:fonts>
 
 == 数式・図・表
-数式番号は @eq:system のように数式の右側に、図のタイトルは "@fig:quadratic タイトル名"のように図の下部に、表のタイトルは "@tab:fonts タイトル名" のように図の上部につきます。
-投稿先に応じてキャプションの言語は日本語や英語で指定されるかと思いますので、指示に従ってください。
+数式番号は @eq:system のように数式の右側に、図のタイトルは "@fig:quadratic タイトル名"のように図の下部に、表のタイトルは "@tab:fonts タイトル名" のように表の上部につきます。
+キャプションの言語は、投稿先によって日本語や英語に指定されています。指示に従ってください。
 
 == 定理環境
 以下はtheorem環境の使用例です。
@@ -181,8 +190,8 @@ typst watch main.typ
 ]
 
 == 特殊な章
-謝辞と参考文献は他の章とは異なり、章番号が自動でつかないように設定しています。
-また、参考文献は "参　考　文　献" とスペースで区切り、中央揃えとなります。
+謝辞と参考文献には、他の章とは異なり章番号をつけません。
+参考文献と付録の見出しの文字や位置は、学会ごとの体裁に合わせています。
 付録は "A" のように番号の代わりにアルファベットがつくようにしています。
 
 = 編集の仕方 <sec:edit>
@@ -209,14 +218,14 @@ example.typ の文頭にある以下のコードを解説します。
   // フォント名 Font family
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
-  font-latin: "New Computer Modern"
 )
 ```
 ここの2行目はこの原稿の体裁を設定するためのソースコードをimportしています。
 これはexample.typ と同じディレクトリにある"mscs"ディレクトリの"lib.typ"ファイルを指定しており、`mscs`関数を`temp`関数として読み出し、他の関数はそのまま読み出しています。
 3から6行目は他のテンプレートを用意しており、2行目と交換してコメントアウトを切り替えることで、そのテンプレートを適用できます。
 9行目では、2行目で読み込んだ関数を使用して、原稿体裁を作成しています。
-11行目では日本語タイトル、12行目では英語タイトル、13行目には著者一覧、14行目には英語の著者一覧を、15行目にはアブストラクト、16行目にはキーワード、18から20行目には使用するフォントファミリーを記載します。
+11行目では日本語タイトル、12行目では英語タイトル、13行目には著者一覧、14行目には英語の著者一覧を、15行目にはアブストラクト、16行目にはキーワード、18から19行目には使用するフォントファミリーを記載します。
+欧文のフォントは学会ごとに決めており、変更したい場合には`font-latin`で指定できます。
 タイトルなどで途中改行をしたい場合には、`\`で改行してください。
 アブストラクトに入力されている`lorem` 関数は英文のダミーテキストを作成してくれる関数です。
 `keywords` は`()` のリスト形式で指定されていることに注意してください。
@@ -264,13 +273,13 @@ SVGとPNGの表示例としては以下の通りです。
   #figure(
     placement: bottom,
     image("figs/quadratic.svg", width: 90%),
-    caption: [$x^2$ のグラフ],
+    caption: [Graph of $x^2$],
   ) <fig:quadratic>
 
   #figure(
     placement: bottom,
     image("figs/sqrt-and-sin.png", width: 90%),
-    caption: [$sqrt(x)$ と $sin x$ のグラフ],
+    caption: [Graphs of $sqrt(x)$ and $sin x$],
   ) <fig:sqrt-sin>
 ```
 ここで placement は、紙面の上 (top) に寄せるか下 (bottom) に寄せるかを決められます。言及している文章に近い方や見栄えが良い方に調整してください。
@@ -278,34 +287,35 @@ SVGとPNGの表示例としては以下の通りです。
 #figure(
   placement: bottom,
   image("figs/quadratic.svg", width: 90%),
-  caption: [$x^2$ のグラフ],
+  caption: caption-ja-or-en[$x^2$ のグラフ][Graph of $x^2$],
 ) <fig:quadratic>
 
 #figure(
   placement: bottom,
   image("figs/sqrt-and-sin.png", width: 90%),
-  caption: [$sqrt(x)$ と $sin x$ のグラフ],
+  caption: caption-ja-or-en[$sqrt(x)$ と $sin x$ のグラフ][Graphs of $sqrt(x)$ and $sin x$],
 ) <fig:sqrt-sin>
 
 @tab:fonts は以下で記述されております。
 ```typ
   #figure(
     placement: top,
-    caption: [フォントの設定],
+    caption: [Font settings],
     table(
       columns: 3,
       stroke: none,
       table.header(
         [項目],
-        [サイズ (pt)],
+        [サイズの引数],
         [フォント],
       ),
       table.hline(),
-      [#text(18pt, "タイトル")], [18], [ゴシック体],
-      [#text(12pt, "著者名")], [12], [ゴシック体],
-      [#text(12pt, "章タイトル")], [12], [ゴシック体],
-      [節、小節、本文], [10], [明朝体],
-      [#text(9pt, "参考文献")], [9], [明朝体],
+      [タイトル], [`font-size-title`], [ゴシック体],
+      [著者名], [`font-size-authors`], [明朝体],
+      [章タイトル], [`font-size-heading`], [ゴシック体],
+      [節、項のタイトル], [`font-size-main`], [ゴシック体],
+      [本文], [`font-size-main`], [明朝体],
+      [参考文献], [`font-size-bibliography`], [明朝体],
     )
   ) <tab:fonts>
 ```
@@ -395,8 +405,8 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 異なる学会のフォーマットも随時`examples`ディレクトリに追加していこうと思っております。
 これらのファイルがTypst が普及の一助となれば幸いです。
 
-= 謝辞
-謝辞には章番号が振られないように設定しております。
+#heading(numbering: none)[謝辞]
+謝辞のように章番号を振らない見出しは、`#heading(numbering: none)[謝辞]`と書きます。
 「この研究は☆☆☆の助成を受けて行われました。」や「〇〇〇大学との共同研究です。」
 みたいな文章が書かれることを想定しています。
 最後までお読みいただき誠にありがとうございました。
@@ -412,11 +422,11 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
   #show: appendix.with(numbering-appendix: "A.1")
 ```
 を追加してください。
-その場所に`heading-appendix`で設定した文字（デフォルトでは「付　録」）が挿入されます。
+その場所に`heading-appendix`で設定した文字が挿入されます。
 それ以降に見出しを書くことで、章番号が`numbering-appendix`で設定した体裁で見出しがつきます。
-デフォルトである`"A.1"`ではアルファベット順につきます。
+`"A.1"`ではアルファベット順につきます。
 `#show: appendix.with(numbering-appendix`の値を変更する場合には、
-`#show: temp.with(`の引数である`numbering-appendix`の値も合わせて変更してください。
+`lib.typ`で`jaconf`関数に渡す`numbering-appendix`の値も合わせて変更してください（`rsj-conf`では`#show: temp.with(`の引数で変更できます）。
 これを怠ると、@appendix:edit のようなラベルがうまく機能しません。
 
 また、@sec:theorem に示す定理環境と同様に、
@@ -432,5 +442,5 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 #figure(
   placement: bottom,
   image("figs/quadratic.svg", width: 90%),
-  caption: [$x^2$ のグラフ],
+  caption: caption-ja-or-en[$x^2$ のグラフ][Graph of $x^2$],
 ) <fig:appendix>
