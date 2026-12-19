@@ -45,3 +45,6 @@ jobs:
 
       - name: Compile template and examples with local package
         run: .github/scripts/compile-examples.sh out
+
+      - name: Build a zip for each conference
+        run: .github/scripts/build-zips.sh zips
