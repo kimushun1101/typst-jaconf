@@ -147,6 +147,9 @@ This is a template for **academic conference papers in Japanese**.
 )
 ```
 
+同梱の CSL と学会別の CSL は、文献に `language` (BibTeX では `langid` など) が書かれているかどうかで、和文と英文を見分けます。
+和文の文献には `language: japanese` のように書き、英文の文献には書かないでください。`language: en` と書くと、著者名などが和文の体裁で出力されます。
+
 ## 学会別のサンプル
 
 [examples](https://github.com/kimushun1101/typst-jaconf/tree/main/examples) に、以下の 5 種類の学会に似せたサンプルを用意しています。

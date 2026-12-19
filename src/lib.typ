@@ -63,6 +63,19 @@
 )
 
 // abstract-margin・keywords-margin の既定値。省略されたキーを補うのにも使う
+// 見出しを参照で出す時に使う文字。ラベルや脚注まで複製すると、ラベルの重複で止まったり脚注が増えたりするので除く
+#let reference-text(it) = {
+  if type(it) == str { it }
+  else if it.func() in (footnote, metadata) { none }
+  else if it.func() == math.equation { math.equation(it.body) }
+  else if it.func() == linebreak or it == [ ] { [ ] }
+  else if it.has("children") { it.children.map(reference-text).join() }
+  else if it.has("child") { reference-text(it.child) }
+  else if it.has("text") { it.text }
+  else if it.has("body") { reference-text(it.body) }
+  else { it }
+}
+
 #let default-block-margin = (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)
 
 #let jaconf(
@@ -157,7 +170,7 @@
     let el = it.element
     if el != none and el.func() == eq {
       let num = numbering(el.numbering, ..counter(eq).at(el.location()))
-      link(el.location(), if supplement-equation in (none, []) { num } else { [#supplement-equation #num] })
+      link(el.location(), if supplement-equation in (none, [], "") { num } else { [#supplement-equation #num] })
     }
     // Sections -> n章m節l項.
     // Appendix -> 付録A.
@@ -165,7 +178,7 @@
       let sec-cnt = counter(heading).at(el.location())
       if el.numbering == none {
         // 番号のない見出し (謝辞など) は見出しの文字を出す
-        link(el.location(), el.body)
+        link(el.location(), reference-text(el.body))
       } else if el.numbering != numbering-appendix {
         if el.depth == 1 {
           link(el.location(), [#sec-cnt.at(0)章])
@@ -224,8 +237,6 @@
   } else {
     keywords
   }
-  let abstract-margin = default-block-margin + abstract-margin
-  let keywords-margin = default-block-margin + keywords-margin
   for item in front-matter-order {
     if item == "title" {
       if title != none and title != [] {
@@ -252,8 +263,9 @@
         v(front-matter-spacing, weak: true)
       }
     } else if item == "abstract" {
-      if abstract != none and abstract != [] {
+      if abstract not in (none, [], "") {
         // Display abstract.
+        let abstract-margin = default-block-margin + abstract-margin
         v(abstract-margin.top, weak: true)
         grid(
           columns: (abstract-margin.left, 1fr, abstract-margin.right),
@@ -274,6 +286,7 @@
     } else if item == "keywords" {
       if keywords != none {
         // Display index terms as keywords.
+        let keywords-margin = default-block-margin + keywords-margin
         v(keywords-margin.top, weak: true)
         grid(
           columns: (keywords-margin.left, 1fr, keywords-margin.right),
