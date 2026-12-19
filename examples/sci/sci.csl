@@ -81,7 +81,7 @@
   </macro>
   <macro name="title">
     <choose>
-      <if type="book">
+      <if type="book collection" match="any">
         <text variable="title" font-style="italic"/>
       </if>
       <else>
@@ -108,7 +108,7 @@
   </macro>
   <macro name="edition">
     <choose>
-      <if type="book chapter paper-conference" match="any">
+      <if type="book chapter collection paper-conference" match="any">
         <choose>
           <if is-numeric="edition">
             <number variable="edition" form="ordinal"/>
@@ -142,7 +142,7 @@
       <text variable="publisher"/>
       <choose>
         <!-- 書籍には出版地を書かない -->
-        <if type="book chapter" match="any"/>
+        <if type="book chapter collection" match="any"/>
         <else>
           <text variable="publisher-place"/>
         </else>
@@ -215,7 +215,7 @@
           </group>
           <text macro="issued" prefix=" "/>
         </if>
-        <else-if type="book" match="any">
+        <else-if type="book collection" match="any">
           <group delimiter=", ">
             <text macro="title"/>
             <text macro="edition"/>

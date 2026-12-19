@@ -80,7 +80,7 @@
   </macro>
   <macro name="title">
     <choose>
-      <if type="book">
+      <if type="book collection" match="any">
         <choose>
           <if match="any" variable="language">
             <text variable="title"/>
@@ -134,7 +134,7 @@
       <text variable="publisher"/>
       <choose>
         <!-- 書籍には出版地を書かない -->
-        <if type="book chapter" match="any"/>
+        <if type="book chapter collection" match="any"/>
         <else>
           <text variable="publisher-place"/>
         </else>
