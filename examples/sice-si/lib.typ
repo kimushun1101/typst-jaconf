@@ -16,8 +16,8 @@
   font-latin: ("Times New Roman", "Libertinus Serif"),  // 先頭から順に探す。無いフォントがあると警告が出る
   body
 ) = {
-  // 本文の英数字にも font-latin を使い、和文と、和欧で共通の記号 (引用符など) は font-mincho で組む
-  let latin = regex("[^\u{00B7}\u{2013}\u{2014}\u{2018}\u{2019}\u{201C}\u{201D}\u{2025}-\u{2027}\u{2E3A}\u{2E80}-\u{9FFF}\u{F900}-\u{FAFF}\u{FF00}-\u{FFEF}\u{20000}-\u{3FFFF}]")
+  // 本文の英数字にも font-latin を使い、和文と記号 (引用符、※、① など) は font-mincho で組む
+  let latin = regex("[\u{0020}-\u{007E}\u{00C0}-\u{00D6}\u{00D8}-\u{00F6}\u{00F8}-\u{024F}\u{1E00}-\u{1EFF}]")
   let to-array(font) = if type(font) == array { font } else { (font,) }
   let font-main = (
     ..to-array(font-latin).map(font => (covers: latin) + if type(font) == str { (name: font) } else { font }),
