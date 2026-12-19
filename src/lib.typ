@@ -141,6 +141,8 @@
   assert(language in ("ja", "en"), message: "language must be \"ja\" or \"en\"")
   let en = language == "en"
   let default(value, ja: none, en: none) = if value != auto { value } else if language == "en" { en } else { ja }
+  // 英文では、引用符やダッシュの前の空白まで消えてしまうので適用しない
+  let remove-break-space = if en { it => it } else { remove-cjk-break-space }
   // 英文原稿でも、和文の文献などのために和文フォントを後ろに足す
   let font-heading = default(font-heading, ja: "Noto Sans CJK JP", en: (font-latin, "Noto Sans CJK JP").flatten())
   let font-main = default(font-main, ja: "Noto Serif CJK JP", en: (font-latin, "Noto Serif CJK JP").flatten())
@@ -207,7 +209,11 @@
         // "1." のように末尾に点のある体裁では、点を除く
         let num = numbering(el.numbering, ..sec-cnt)
         if type(num) == str { num = num.trim(".", at: end) }
-        link(el.location(), [#if el.numbering == numbering-appendix [Appendix] else [Section]~#num])
+        // @sec[Sec.] のように補足語が指定されていれば、それを使う
+        let supplement = if it.supplement != auto { it.supplement }
+          else if el.numbering == numbering-appendix { [Appendix] }
+          else { [Section] }
+        link(el.location(), if supplement in (none, [], "") { [#num] } else { [#supplement~#num] })
       } else if el.numbering != numbering-appendix {
         if el.depth == 1 {
           link(el.location(), [#sec-cnt.at(0)章])
@@ -306,7 +312,7 @@
               font: if abstract-language == "ja" { font-main }
                 else { font-latin }
             )
-            [#heading-abstract #h(0.5em) #remove-cjk-break-space(abstract)]
+            [#heading-abstract #h(0.5em) #remove-break-space(abstract)]
           },
           []
         )
@@ -352,7 +358,7 @@
   }
 
   // Display the paper's contents.
-  remove-cjk-break-space(body)
+  remove-break-space(body)
 }
 
 // 文献データから英語の言語指定 (YAML の language、BibTeX の langid・language) を取り除く。
