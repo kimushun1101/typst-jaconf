@@ -23,7 +23,9 @@
   // 指定のない辺は要項の値で補う
   let paper-margin = if type(paper-margin) == dictionary {
     let fill(side, axis, default) = paper-margin.at(side, default: paper-margin.at(axis, default: paper-margin.at("rest", default: default)))
-    paper-margin + (top: fill("top", "y", 26mm), bottom: fill("bottom", "y", 31mm), left: fill("left", "x", 18mm), right: fill("right", "x", 18mm))
+    // inside・outside は left・right と併用できない
+    let (l, r) = if "inside" in paper-margin or "outside" in paper-margin { ("inside", "outside") } else { ("left", "right") }
+    paper-margin + (top: fill("top", "y", 26mm), bottom: fill("bottom", "y", 31mm), (l): fill(l, "x", 18mm), (r): fill(r, "x", 18mm))
   } else { paper-margin }
   show: jaconf.with(
     // 基本 Basic
