@@ -4,7 +4,7 @@
     <title>Annual Conference of the Institute of Systems, Control and Information Engineers</title>
     <id>https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl</id>
     <link href="https://github.com/kimushun1101/typst-jaconf/blob/main/examples/sci/sci.csl" rel="self"/>
-    <link href="https://rengo66.sice.jp/manuscript/" rel="documentation"/>
+    <link href="https://sci26.iscie.or.jp/info/cfp/" rel="documentation"/>
     <author>
       <name>Shunsuke Kimura</name>
       <email>kimushun1101@gmail.com</email>
@@ -28,13 +28,14 @@
         <single>ed.</single>
         <multiple>eds.</multiple>
       </term>
-      <term name="ordinal">th</term>
-      <term name="ordinal-01">st</term>
-      <term name="ordinal-02">nd</term>
-      <term name="ordinal-03">rd</term>
-      <term name="ordinal-11">th</term>
-      <term name="ordinal-12">th</term>
-      <term name="ordinal-13">th</term>
+      <!-- 序数は版にだけ使う。「第2版」には序数の語尾が付かないので、「ed.」を語尾に含めて「第2版 ed.」を防ぐ -->
+      <term name="ordinal">th ed.</term>
+      <term name="ordinal-01">st ed.</term>
+      <term name="ordinal-02">nd ed.</term>
+      <term name="ordinal-03">rd ed.</term>
+      <term name="ordinal-11">th ed.</term>
+      <term name="ordinal-12">th ed.</term>
+      <term name="ordinal-13">th ed.</term>
       <term name="volume" form="short">
         <single>vol.</single>
         <multiple>vols.</multiple>
@@ -93,13 +94,10 @@
       <if type="book paper-conference" match="any">
         <choose>
           <if is-numeric="edition">
-            <group delimiter=" ">
-              <number variable="edition" form="ordinal"/>
-              <text term="edition" form="short"/>
-            </group>
+            <number variable="edition" form="ordinal"/>
           </if>
           <else>
-            <text variable="edition" text-case="capitalize-first" suffix="."/>
+            <text variable="edition" text-case="capitalize-first"/>
           </else>
         </choose>
       </if>
@@ -197,6 +195,7 @@
         <else-if type="book" match="any">
           <group delimiter=", ">
             <text macro="title"/>
+            <text macro="edition"/>
             <text macro="page"/>
             <text macro="publisher"/>
           </group>

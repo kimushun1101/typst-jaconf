@@ -10,12 +10,23 @@
   authors: [著者],
   authors-en: [],
   abstract: none,
-  keywords: (),
+  keywords: (),  // ページレイアウトにキーワードはないので、渡しても表示しない
   font-gothic: "Noto Sans CJK JP",
   font-mincho: "Noto Serif CJK JP",
   font-latin: "New Computer Modern",
+  // 要項の指定は上 25mm、下 30mm 以上。文字の端が少しはみ出すので、上下は 1mm 広くしている。一部の辺だけの指定も可能
+  paper-margin: (top: 26mm, bottom: 31mm, left: 18mm, right: 18mm),
   body
 ) = {
+  // 行末の句読点やハイフンを余白にはみ出させない
+  set text(overhang: false)
+  // 指定のない辺は要項の値で補う
+  let paper-margin = if type(paper-margin) == dictionary {
+    let fill(side, axis, default) = paper-margin.at(side, default: paper-margin.at(axis, default: paper-margin.at("rest", default: default)))
+    // inside・outside は left・right と併用できない
+    let (l, r) = if "inside" in paper-margin or "outside" in paper-margin { ("inside", "outside") } else { ("left", "right") }
+    paper-margin + (top: fill("top", "y", 26mm), bottom: fill("bottom", "y", 31mm), (l): fill(l, "x", 18mm), (r): fill(r, "x", 18mm))
+  } else { paper-margin }
   show: jaconf.with(
     // 基本 Basic
     title: title,
@@ -29,6 +40,9 @@
     font-main: font-mincho,
     font-latin: font-latin,
     // 外観 Appearance
+    paper-margin: paper-margin,
+    front-matter-order: ("title", "title-en", "authors", "authors-en", "abstract"),
+    abstract-margin: (top: 1em, bottom: 1em, left: 10mm, right: 10mm),
     bibliography-style: bytes(read("sci.csl")),
     // 見出し Headings
     heading-abstract: [*Abstract--*],
@@ -40,8 +54,8 @@
     font-size-main: 10pt,
     font-size-bibliography: 10pt,
     // 補足語 Supplement
-    supplement-image: [Fig.],
-    supplement-table: [Table],
+    supplement-image: [図],
+    supplement-table: [表],
     supplement-separator: [: ],
   )
   body
