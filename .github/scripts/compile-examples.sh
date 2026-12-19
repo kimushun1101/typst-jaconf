@@ -7,7 +7,7 @@ version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' typst.toml)
 
 # 版がずれた import は Typst Universe から公開版を取ってきてしまい、
 # repo の src を検証できないので、先に照合する
-stale=$(grep -rnoE '@preview/jaconf:[0-9.]+' README.md template examples tests \
+stale=$(grep -rnoE '@preview/jaconf:[0-9.]+' README.md README.en.md template examples tests \
   | grep -v "@preview/jaconf:$version\$" || true)
 if [ -n "$stale" ]; then
   echo "imports not matching typst.toml version $version:" >&2
