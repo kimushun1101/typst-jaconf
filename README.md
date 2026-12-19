@@ -61,7 +61,7 @@ typst compile example.typ
 デフォルト値でよい引数は省略できます。
 
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
+#import "@preview/jaconf:0.8.0": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 #show: jaconf.with(
   title: [日本語の学会論文Typstテンプレート \ jaconf ],
@@ -136,7 +136,7 @@ typst compile example.typ
 文献管理ソフトの書き出しなどで英語の指定が入っている場合には、`drop-english-language` 関数で取り除けます。元のファイルは変わりません。英語以外の言語の指定は取り除きません。
 
 ```typ
-#import "@preview/jaconf:0.7.2": drop-english-language
+#import "@preview/jaconf:0.8.0": drop-english-language
 
 #bibliography(drop-english-language(read("refs.yml")))
 ```
