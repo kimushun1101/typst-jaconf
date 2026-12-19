@@ -68,12 +68,24 @@
         <names variable="author">
           <name form="short" delimiter="，"/>
           <label form="short" prefix=", "/>
+          <!-- 編集書など、著者がなく編者だけの文献 -->
+          <substitute>
+            <names variable="editor" suffix=" (編)">
+              <name form="short" delimiter="，"/>
+            </names>
+          </substitute>
         </names>
       </if>
       <else>
         <names variable="author">
           <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
           <label form="short" prefix=", "/>
+          <substitute>
+            <names variable="editor">
+              <name initialize-with=". " delimiter=", " and="text" delimiter-precedes-last="never"/>
+              <label form="short" prefix=" (" suffix=")"/>
+            </names>
+          </substitute>
         </names>
       </else>
     </choose>
@@ -191,7 +203,7 @@
   <!-- 著者とその後の区切り。和文の文献は全角、欧文の文献は半角にする -->
   <macro name="author-with-colon">
     <choose>
-      <if variable="author">
+      <if variable="author editor" match="any">
         <text macro="author"/>
         <choose>
           <if match="any" variable="language">
