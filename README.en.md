@@ -23,7 +23,7 @@ Write the main text here. @sec:intro is printed as "Section 1".
 
 Compile it to get `main.pdf`.
 
-```
+```sh
 typst compile main.typ
 ```
 
@@ -41,7 +41,7 @@ The following samples resemble the formats of five conferences. They are not off
 
 Extract the zip file, compile `example-en.typ`, and edit it to write your paper.
 
-```
+```sh
 typst compile example-en.typ
 ```
 
@@ -66,7 +66,7 @@ Typst may warn about the missing fonts Noto Sans CJK JP and Noto Serif CJK JP. T
 
 The theorem environments take an optional name, and can be referred to by a label.
 
-```typ
+```typ no-run
 #theorem("Name of the theorem")[
   Write a theorem here.
 ] <thm:main>
@@ -79,13 +79,13 @@ The theorem environments take an optional name, and can be referred to by a labe
 
 Write the references in a BibTeX file or a Hayagriva YAML file. Set `bibliography-style` to change the style, for example to `"ieee"`.
 
-```typ
+```typ no-run
 #bibliography("refs.bib")
 ```
 
 Do not write `language` or `langid` in English entries, because the bundled styles format such entries as Japanese ones. If your reference manager exports these fields, remove them with `drop-english-language`. The file itself is not changed.
 
-```typ
+```typ no-run
 #import "@preview/jaconf:0.8.0": drop-english-language
 
 #bibliography(drop-english-language(read("refs.bib")))
@@ -93,7 +93,7 @@ Do not write `language` or `langid` in English entries, because the bundled styl
 
 To add an appendix, put the following line after the references.
 
-```typ
+```typ no-run
 #show: appendix
 ```
 
