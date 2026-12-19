@@ -1,15 +1,62 @@
 // import third-party packages
-#import "@preview/codly:1.3.0": codly-init
-#import "@preview/ctheorems:1.1.3": thmplain, thmproof, thmrules
+#import "@preview/codly:2.0.0" as codly
+#import "@preview/ctheorems:2.0.0": thm, thm-state
 #import "@preview/cjk-unbreak:0.2.3": remove-cjk-break-space
 
 // Theorem environments
-#let thmja = thmplain.with(base: {}, separator: [#h(0.5em)], titlefmt: strong, inset: (top: 0em, left: 0em))
-#let definition = thmja("definition", context{text(font: query(<heading-font>).first().value)[定義]})
-#let lemma = thmja("lemma", context{text(font: query(<heading-font>).first().value)[補題]})
-#let theorem = thmja("theorem", context{text(font: query(<heading-font>).first().value)[定理]})
-#let corollary = thmja("corollary", context{text(font: query(<heading-font>).first().value)[系]})
-#let proof = thmproof("proof", context{text(font: query(<heading-font>).first().value)[証明]}, separator: [#h(0.9em)], titlefmt: strong, inset: (top: 0em, left: 0em))
+// ctheorems の thm-rules は使わず、必要な規則だけを jaconf() で設定する。
+// thm-rules は数式にも show rule を入れ、番号なしの数式が式番号を消費したり、
+// 利用者の数式の show rule と組み合わせると show rule の深さの上限に達したりするため。
+#let heading-font-text(body) = context text(font: query(<heading-font>).first().value, body)
+// 見出しと本文の組み方。ctheorems の thm-fmt-block は見出しを box で囲み、
+// 両端揃えの行で見出しの後の空白幅が変わるため、同じ組み方を自前で持つ。
+#let thm-fmt(thm, name-fmt: name => emph[(#name)], body-fmt: body => body, separator: [#h(0.5em)]) = {
+  let name = if thm.name != none { [ #name-fmt(thm.name)] } else { [] }
+  let title = thm.supplement
+  if thm.number != none { title += [ #thm.number] }
+  block(width: 100%, ..thm.args, [#strong(title)#name#separator#body-fmt(thm.body)])
+}
+#let thmja(counter, supplement) = thm.with(
+  supplement: heading-font-text(supplement),
+  counter: counter,
+  base: none,
+  fmt: thm-fmt,
+  // 参照は「定理 1」全体をリンクにする
+  ref-fmt: thm => {
+    let supplement = if thm.ref-supplement != none { thm.ref-supplement } else { thm.supplement }
+    link(thm.loc, [#supplement~#thm.number])
+  },
+)
+#let definition = thmja("definition", [定義])
+#let lemma = thmja("lemma", [補題])
+#let theorem = thmja("theorem", [定理])
+#let corollary = thmja("corollary", [系])
+
+// Proof: 末尾に □ をつける。#qedhere を置いた証明では、その位置に □ を出して末尾には出さない。
+#let qed-done = state("jaconf-qed-done", ())
+#let qed-mark = {
+  $square$
+  qed-done.update(stack => if stack.len() > 0 { stack.slice(0, -1) + (true,) } else { stack })
+}
+#let qedhere = {
+  h(1fr)
+  qed-mark
+}
+#let proof-body(body) = {
+  qed-done.update(stack => stack + (false,))
+  body
+  context if qed-done.get().last() == false {
+    h(1fr)
+    qed-mark
+  }
+  qed-done.update(stack => stack.slice(0, -1))
+}
+#let proof = thm.with(
+  supplement: heading-font-text[証明],
+  counter: "proof",
+  numbering: none,
+  fmt: thm-fmt.with(name-fmt: emph, body-fmt: proof-body, separator: [#h(0.9em)]),
+)
 
 #let jaconf(
   // 基本 Basic
@@ -69,8 +116,12 @@
   [#metadata(heading-appendix) <appendix-heading>]
 
   // Enable packages.
-  show: thmrules.with(qed-symbol: $square$)
-  show: codly-init.with()
+  show figure.where(kind: "thm-env"): it => {
+    set block(breakable: true)
+    set align(start)
+    it.body
+  }
+  show raw.where(block: true): codly.new
 
   // Set document metadata.
   set document(title: title)
@@ -118,6 +169,12 @@
           付録#numbering(el.numbering, ..sec-cnt)
         ])
       }
+    }
+    // Theorems -> 定理 n.
+    else if el != none and el.func() == figure and el.kind == "thm-env" {
+      let meta = query(selector(<meta:thm-env-counter>).after(el.location())).first()
+      let thm = thm-state.thm-stored.at(meta.location()).last()
+      (thm.ref-fmt)(thm + (ref-supplement: it.citation.supplement))
     } else {
       it
     }

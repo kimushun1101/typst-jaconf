@@ -18,8 +18,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 0.14.2 は typst.toml の compiler と揃える
-        typst: ['0.14.2', 'latest']
+        # 0.15.0 は typst.toml の compiler と揃える
+        typst: ['0.15.0', 'latest']
 
     steps:
       - name: Checkout

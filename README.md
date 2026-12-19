@@ -18,7 +18,7 @@ This is a template for **academic conference papers in Japanese**.
 
 ## 動作環境
 
-- Typst 0.14.2 以上が必要です。
+- Typst 0.15.0 以上が必要です。
 - デフォルトのフォント Noto Sans CJK JP と Noto Serif CJK JP は Typst に同梱されていません。これらのフォントをインストールするか、`font-heading` と `font-main` でお使いのコンピュータにあるフォントを指定してください。使用可能なフォントは `typst fonts` で確認できます。
 
 ## 関数
@@ -78,7 +78,7 @@ This is a template for **academic conference papers in Japanese**.
 文書ファイルの先頭で `jaconf` テンプレートを`import`して、引数付きのshowルールで呼び出してください。
 
 ```typ
-#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, appendix
+#import "@preview/jaconf:0.7.2": jaconf, definition, lemma, theorem, corollary, proof, qedhere, appendix
 
 // デフォルト値でよい引数は省略可能
 #show: jaconf.with(
@@ -169,6 +169,7 @@ This is a template for **academic conference papers in Japanese**.
 - `theorem`: 定理
 - `corollary`: 系
 - `proof`: 証明
+- `qedhere`: 証明の途中（箇条書きや数式の中など）に証明終了の□を置く
 
 以下のように使用できます。
 
