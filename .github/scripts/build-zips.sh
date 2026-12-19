@@ -20,11 +20,15 @@ for conf in mscs rengo rsj-conf sci sice-si; do
   mkdir "$dir"
   cp -r "examples/$conf" examples/figs examples/refs.yml examples/refs.bib LICENSE "$dir/"
   for sample in example example-en; do
-    # 冒頭の import は、この学会の行だけを残して有効にする
+    # この学会だけの見本にする。他の学会の import と、切り替え方の説明を除き、
+    # 本文のコード例とパスもこの学会のものに置き換える
     sed -E \
-      -e "1,/^#show: temp.with/s|^// #import \"$conf/lib.typ\"|#import \"$conf/lib.typ\"|" \
-      -e "1,/^#show: temp.with/{/^(\/\/ )?#import \"[a-z-]+\/lib.typ\"/{/\"$conf\//!d}}" \
-      -e '/^\/\/ Select the Template$/d' \
+      -e '/^\/\/ (Select the Template$|#import "[a-z-]+\/lib\.typ")/d' \
+      -e "s|^#import \"[a-z-]+/lib\.typ\": [a-z-]+ as temp|#import \"$conf/lib.typ\": $conf as temp|" \
+      -e '/^コメントアウトしてある`#import`の行は/d' \
+      -e '/^Select the conference by switching/d' \
+      -e "s|\"mscs\"ディレクトリ|\"$conf\"ディレクトリ|; s|\`mscs\`関数|\`$conf\`関数|" \
+      -e "s|examples/学会名/|$conf/|g" \
       "examples/$sample.typ" > "$dir/$sample.typ"
   done
 
