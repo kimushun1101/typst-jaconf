@@ -419,7 +419,6 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 #bibliography("refs.yml", full: false)
 
 #show: appendix
-// #show: appendix.with(numbering-appendix: "A.1")
 
 = 付録の書き方 <appendix:edit>
 参考文献の後ろに付録を付けたい場合には、
@@ -430,9 +429,8 @@ CSLファイルは著者が編集する必要はありませんが、詳細が�
 その場所に`heading-appendix`で設定した文字が挿入されます。
 それ以降に見出しを書くことで、章番号が`numbering-appendix`で設定した体裁で見出しがつきます。
 章番号はアルファベット順につきます。
-体裁を変更する場合には、`#show: appendix.with(numbering-appendix: "A.1")`のように指定し、
-`lib.typ`で`jaconf`関数に渡す`numbering-appendix`も同じ値にしてください。`rsj-conf`では、`#show: temp.with(`の引数に同じ値を渡します。
-これを怠ると、@appendix:edit のようなラベルがうまく機能しません。
+体裁を変更する場合には、`lib.typ`で`jaconf`関数に渡す`numbering-appendix`の値を変更してください。`rsj-conf`では、`#show: temp.with(`の引数に渡します。
+@appendix:edit のような参照にも反映されます。
 
 また、@sec:theorem に示す定理環境と同様に、
 #red-warn[`appendix`はこのテンプレートで定義している関数であり、`#import`しなければ使用できません。]
