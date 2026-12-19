@@ -169,6 +169,7 @@ This is a template for **academic conference papers in Japanese**.
 - `theorem`: 定理
 - `corollary`: 系
 - `proof`: 証明
+- `qedhere`: 証明の途中（箇条書きや数式の中など）に証明終了の□を置く
 
 以下のように使用できます。
 
