@@ -203,8 +203,9 @@
     // Appendix -> 付録A. (en: Appendix A)
     else if el != none and el.func() == heading {
       let sec-cnt = counter(heading).at(el.location())
-      // appendix() が使った番号の体裁なら、付録の見出し
-      let in-appendix = query(<appendix-start>).any(it => it.value == el.numbering)
+      // appendix() の始まりと終わりの間にあれば、付録の見出し
+      let count-before(label) = query(selector(label).before(el.location())).len()
+      let in-appendix = count-before(<appendix-start>) > count-before(<appendix-end>)
       if el.numbering == none {
         // 番号のない見出し (謝辞など) は見出しの文字を出す
         link(el.location(), reference-text(el.body))
@@ -395,7 +396,7 @@
 // numbering-appendix を渡すと、jaconf() に渡した値より優先する
 #let appendix(numbering-appendix: auto, body) = {
   let numbering-appendix = if numbering-appendix == auto { numbering-from-jaconf } else { numbering-appendix }
-  [#metadata(numbering-appendix) <appendix-start>]
+  [#metadata(none) <appendix-start>]
   counter(heading).update(0)
   // 利用者が kind を付けた図 (アルゴリズムなど) も数え直す。定理環境は章をまたいで数えるので除く
   let reset-figures = context {
@@ -425,4 +426,5 @@
     )
   }
   body
+  [#metadata(none) <appendix-end>]
 }
