@@ -62,7 +62,6 @@
   fmt: thm-fmt.with(name-fmt: emph, body-fmt: proof-body, separator: [#h(0.9em)]),
 )
 
-// abstract-margin・keywords-margin の既定値。省略されたキーを補うのにも使う
 // 見出しを参照で出す時に使う文字。ラベルや脚注まで複製すると、ラベルの重複で止まったり脚注が増えたりするので除く
 #let reference-text(it) = {
   if type(it) == str { it }
@@ -76,6 +75,7 @@
   else { it }
 }
 
+// abstract-margin・keywords-margin の既定値。省略されたキーを補うのにも使う
 #let default-block-margin = (top: 1em, bottom: 1em, left: 0.7cm, right: 0.7cm)
 
 #let jaconf(
@@ -329,8 +329,11 @@
 // Appendix
 #let appendix(numbering-appendix: "A.1", body) = {
   counter(heading).update(0)
-  let reset-figures = {
-    for kind in (image, table, raw) { counter(figure.where(kind: kind)).update(0) }
+  // 利用者が kind を付けた図 (アルゴリズムなど) も数え直す。定理環境は章をまたいで数えるので除く
+  let reset-figures = context {
+    for kind in query(figure).map(it => it.kind).dedup() {
+      if kind != "thm-env" { counter(figure.where(kind: kind)).update(0) }
+    }
   }
   reset-figures
   // 図表番号は付録の章ごとに数え直す。最初の章より前に置いた図表は最初の章の番号に含める。
