@@ -18,8 +18,16 @@
   // 和文原稿には英文の題目・著者名を併記しない。レター同時投稿で併記する場合には、
   // ("title", "authors", "title-en", "authors-en", "abstract") を渡す
   front-matter-order: ("title", "authors", "abstract"),
+  numbering-appendix: "A.1.",  // 変える時は #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
   body
 ) = {
+  // 英文だけの原稿 (和文の題目・著者名が空) では、その位置に英文の題目・著者名を出す
+  let order = if type(front-matter-order) == str { (front-matter-order,) } else { front-matter-order }
+  let order = order.map(item => {
+    if item == "title" and title in (none, [], "") and "title-en" not in order { "title-en" }
+    else if item == "authors" and authors in (none, [], "") and "authors-en" not in order { "authors-en" }
+    else { item }
+  })
   show: jaconf.with(
     // 基本 Basic
     title: title,
@@ -34,7 +42,7 @@
     font-latin: font-latin,
     // 外観 Appearance
     spacing-heading: 10pt,
-    front-matter-order: front-matter-order,
+    front-matter-order: order,
     bibliography-style: bytes(read("rsj-conf.csl")),
     abstract-language: abstract-language,
     // 見出し Headings
@@ -52,7 +60,7 @@
     // 番号付け Numbering
     // 章は「1.」、節以下は「1.1」「1.1.1」
     numbering-headings: (..n) => numbering(if n.pos().len() == 1 { "1." } else { "1.1" }, ..n),
-    numbering-appendix: "A.1.",  // #show: appendix.with(numbering-appendix: "A.1") の呼び出しにも同じ引数を与えてください。
+    numbering-appendix: numbering-appendix,
   )
   body
 }
