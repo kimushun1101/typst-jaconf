@@ -19,7 +19,8 @@
 
 = Introduction <sec:introduction>
 This sample explains how to write an English manuscript.
-Set `language: "en"` in the first show rule, and select the conference by switching the import lines at the top of this file.
+Set `language: "en"` in the first show rule.
+Select the conference by switching the import lines at the top of this file.
 @sec:style describes the style of the manuscript, @sec:theorems shows the theorem environments, and @app:figures shows how to write an appendix.
 
 = Style of Manuscript <sec:style>

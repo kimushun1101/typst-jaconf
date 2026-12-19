@@ -26,9 +26,17 @@ jobs:
           input_file: ${{ env.TYPST_INPUT }}
           output_file: ${{ env.OUTPUT_PDF }}
 
+      - name: Build a zip for each conference
+        run: .github/scripts/build-zips.sh zips
+
+      # 古いタグが v0.13.1.7 なので、公開する時は「Set as the latest release」を選ぶ。
+      # 選ばないと releases/latest/download/jaconf-<学会>.zip が新しい版を指さない
       - name: Create GitHub Release (draft)
         uses: softprops/action-gh-release@v3
         with:
-          files: ${{ env.OUTPUT_PDF }}
+          files: |
+            ${{ env.OUTPUT_PDF }}
+            zips/*.zip
+          fail_on_unmatched_files: true
           draft: true
           generate_release_notes: true
