@@ -81,7 +81,14 @@
   <macro name="title">
     <choose>
       <if type="bill book graphic legal_case legislation motion_picture song" match="any">
-        <text variable="title"/>
+        <choose>
+          <if match="any" variable="language">
+            <text variable="title"/>
+          </if>
+          <else>
+            <text variable="title" font-style="italic"/>
+          </else>
+        </choose>
       </if>
       <else>
         <text variable="title"/>
@@ -134,7 +141,14 @@
         <choose>
           <if variable="container-title">
             <group delimiter=", ">
-              <text variable="container-title" font-style="italic"/>
+              <choose>
+                <if match="any" variable="language">
+                  <text variable="container-title"/>
+                </if>
+                <else>
+                  <text variable="container-title" font-style="italic"/>
+                </else>
+              </choose>
               <text variable="event-place"/>
             </group>
           </if>
@@ -171,6 +185,33 @@
       <date-part name="year" form="long" prefix="(" suffix=")"/>
     </date>
   </macro>
+  <!-- 著者とその後の区切り。和文の文献は全角、欧文の文献は半角にする -->
+  <macro name="author-with-colon">
+    <choose>
+      <if variable="author">
+        <text macro="author"/>
+        <choose>
+          <if match="any" variable="language">
+            <text value="："/>
+          </if>
+          <else>
+            <text value=": "/>
+          </else>
+        </choose>
+      </if>
+    </choose>
+  </macro>
+  <macro name="title-with-semicolon">
+    <text macro="title"/>
+    <choose>
+      <if match="any" variable="language">
+        <text value="；"/>
+      </if>
+      <else>
+        <text value="; "/>
+      </else>
+    </choose>
+  </macro>
   <!-- End of Macros -->
   <citation>
     <sort>
@@ -181,14 +222,27 @@
     </layout>
   </citation>
   <bibliography entry-spacing="0" second-field-align="flush">
-    <layout suffix=".">
+    <layout>
       <text variable="citation-number" prefix="[" suffix="]"/>
-      <text macro="author" suffix=": "/>
+      <choose>
+        <!-- ウェブサイトは URL だけを書く -->
+        <if type="webpage"/>
+        <else>
+          <text macro="author-with-colon"/>
+        </else>
+      </choose>
       <choose>
         <if type="article-journal">
-          <text macro="title" suffix="; "/>
+          <text macro="title-with-semicolon"/>
           <group delimiter=", ">
-            <text variable="container-title" font-style="italic" form="short"/>
+            <choose>
+              <if match="any" variable="language">
+                <text variable="container-title" form="short"/>
+              </if>
+              <else>
+                <text variable="container-title" font-style="italic" form="short"/>
+              </else>
+            </choose>
             <text macro="locators"/>
             <text macro="page"/>
           </group>
@@ -203,7 +257,7 @@
           <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="paper-conference">
-          <text macro="title" suffix="; "/>
+          <text macro="title-with-semicolon"/>
           <group delimiter=", ">
             <text macro="event"/>
             <text macro="page"/>
