@@ -80,7 +80,7 @@
   </macro>
   <macro name="title">
     <choose>
-      <if type="bill book graphic legal_case legislation motion_picture song" match="any">
+      <if type="book">
         <choose>
           <if match="any" variable="language">
             <text variable="title"/>
@@ -226,7 +226,7 @@
       <text variable="citation-number" prefix="[" suffix="]"/>
       <choose>
         <!-- ウェブサイトは URL だけを書く -->
-        <if type="webpage"/>
+        <if type="webpage" variable="URL"/>
         <else>
           <text macro="author-with-colon"/>
         </else>
@@ -265,7 +265,15 @@
           <text macro="issued" prefix=" "/>
         </else-if>
         <else-if type="webpage">
-            <text macro="access"/>
+          <choose>
+            <if variable="URL">
+              <text macro="access"/>
+            </if>
+            <else>
+              <text variable="title"/>
+              <text macro="issued" prefix=" "/>
+            </else>
+          </choose>
         </else-if>
         <else>
           <!-- Same as book -->
